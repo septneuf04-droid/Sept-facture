@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: "Sept-facture | Facturation intelligente bidevise (CDF / USD) en RDC",
   description: "Plateforme SaaS de facturation multidevises, gestion des identifiants fiscaux (NIF, RCCM), calcul automatique de TVA 16% et suivi des paiements Mobile Money (M-Pesa, Airtel, Orange) pour entrepreneurs en RDC.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://sept-facture.cd"),
+  icons: {
+    icon: "/icon.svg",
+    shortcut: "/icon.svg",
+    apple: "/icon.svg",
+  },
   alternates: {
     canonical: "/",
   },

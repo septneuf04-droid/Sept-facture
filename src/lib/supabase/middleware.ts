@@ -15,6 +15,8 @@ export async function updateSession(request: NextRequest) {
     pathname.startsWith("/_next") ||
     pathname.startsWith("/fonts") ||
     pathname === "/favicon.ico" ||
+    pathname.startsWith("/apple-icon") ||
+    pathname.startsWith("/icon") ||
     pathname.includes(".")
   ) {
     return response;

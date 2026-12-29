@@ -14,6 +14,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - static extensions (.svg, .png, .jpg, .jpeg, .gif, .webp, .css, .js, .woff, .woff2, .ttf)
      */
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|woff|woff2|ttf|eot)$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|apple-icon|icon|.*\\.(?:svg|png|jpg|jpeg|gif|webp|css|js|woff|woff2|ttf|eot)$).*)",
   ],
 };
