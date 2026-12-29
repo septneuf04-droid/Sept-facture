@@ -120,11 +120,6 @@ export default function LandingPage() {
           <div className="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center animate-smooth-enter">
             {/* Colonne Gauche */}
             <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-[11px] sm:text-xs font-bold text-neutral-900">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#00C850] animate-pulse" aria-hidden="true" />
-                <span>Facturation bidevise • CDF &amp; USD</span>
-              </div>
-
               <h1 className="text-[32px] sm:text-5xl lg:text-[56px] font-black text-[#101828] tracking-[-0.03em] leading-[1.08]">
                 Facturez en{" "}
                 <span className="text-black underline decoration-[#00C850] decoration-4 underline-offset-4 sm:underline-offset-8">
