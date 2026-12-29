@@ -40,11 +40,11 @@ const config: Config = {
           muted: "#94A3B8",
         },
         brand: {
-          50: "#ECFDF5",
-          100: "#D1FAE5",
-          500: "#22C55E",
-          600: "#16A34A",
-          700: "#15803D",
+          50: "#F0F1FF",
+          100: "#E0E3FF",
+          500: "#7C85FF",
+          600: "#6B74F5",
+          700: "#1C184B",
           DEFAULT: "var(--color-primary)",
         },
         sidebar: {

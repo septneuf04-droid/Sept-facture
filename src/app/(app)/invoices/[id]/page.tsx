@@ -137,7 +137,7 @@ export default function InvoiceDetailPage() {
               onClick={() => setShowStatusDropdown(!showStatusDropdown)}
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-200 shadow-2xs transition-colors"
             >
-              <RefreshCw className={cn("w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80] transition-transform", showStatusDropdown && "rotate-180")} />
+              <RefreshCw className={cn("w-3.5 h-3.5 text-[#5B64E0] dark:text-[#4ADE80] transition-transform", showStatusDropdown && "rotate-180")} />
               <span>Changer le statut</span>
               <ChevronDown className="w-3.5 h-3.5 text-neutral-400" />
             </button>
@@ -165,7 +165,7 @@ export default function InvoiceDetailPage() {
                       className={cn(
                         "w-full flex items-center justify-between p-2 rounded-xl text-left text-xs transition-colors",
                         invoice.status === s.id
-                          ? "bg-emerald-50 dark:bg-emerald-950/60 font-bold text-[#16A34A] dark:text-[#4ADE80]"
+                          ? "bg-emerald-50 dark:bg-emerald-950/60 font-bold text-[#5B64E0] dark:text-[#4ADE80]"
                           : "hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300"
                       )}
                     >
@@ -174,7 +174,7 @@ export default function InvoiceDetailPage() {
                         <span className="text-[11px] text-neutral-400">{s.desc}</span>
                       </div>
                       {invoice.status === s.id && (
-                        <Check className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80]" />
+                        <Check className="w-3.5 h-3.5 text-[#5B64E0] dark:text-[#4ADE80]" />
                       )}
                     </button>
                   ))}
@@ -199,7 +199,7 @@ export default function InvoiceDetailPage() {
             type="button"
             disabled={isGeneratingPdf}
             onClick={handleDownloadPdf}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all disabled:opacity-60"
             title="Télécharger la facture en document PDF officiel"
           >
             {isGeneratingPdf ? (
@@ -224,7 +224,7 @@ export default function InvoiceDetailPage() {
           {/* Bouton Modifier (formulaire pré-rempli) */}
           <Link
             href={`/invoices/${invoice.id}/edit`}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-blue-100 text-[#16A34A] dark:text-[#4ADE80] text-xs font-bold transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-blue-100 text-[#5B64E0] dark:text-[#4ADE80] text-xs font-bold transition-colors"
           >
             <Edit className="w-3.5 h-3.5" />
             <span>Modifier</span>
@@ -268,7 +268,7 @@ export default function InvoiceDetailPage() {
         className="max-w-4xl mx-auto bg-white text-neutral-800 rounded-2xl shadow-paper border border-neutral-200/90 overflow-hidden text-xs"
       >
         {/* Bandeau d'accentuation supérieur */}
-        <div className="h-2 bg-gradient-to-r from-[#16A34A] via-[#15803D] to-[#0F766E]" />
+        <div className="h-2 bg-gradient-to-r from-[#4F46E5] via-[#4338CA] to-[#0F766E]" />
 
         <div className="p-6 sm:p-10 space-y-8">
           {/* Entête du document */}
@@ -289,7 +289,7 @@ export default function InvoiceDetailPage() {
                 FACTURE
               </div>
               <div className="flex sm:justify-end items-center gap-2">
-                <span className="font-mono font-bold px-3 py-1 rounded-lg bg-emerald-50 text-[#15803D] border border-emerald-200/70 text-xs">
+                <span className="font-mono font-bold px-3 py-1 rounded-lg bg-emerald-50 text-[#1C184B] border border-emerald-200/70 text-xs">
                   {invoice.number || "BROUILLON"}
                 </span>
                 <StatusBadge status={invoice.status} size="sm" />
@@ -305,7 +305,7 @@ export default function InvoiceDetailPage() {
             {/* Émetteur (Fiscalité RDC) */}
             <div className="p-4 rounded-xl bg-neutral-50/90 border border-neutral-200/70 space-y-1.5">
               <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-bold text-neutral-500 tracking-wider">
-                <Building2 className="w-3 h-3 text-[#16A34A]" aria-hidden="true" />
+                <Building2 className="w-3 h-3 text-[#5B64E0]" aria-hidden="true" />
                 Identifiants Émetteur
               </span>
               <div className="font-bold text-[#0F172A] text-sm">{company.name}</div>
@@ -318,7 +318,7 @@ export default function InvoiceDetailPage() {
 
             {/* Destinataire */}
             <div className="p-4 rounded-xl bg-emerald-50/35 border border-emerald-200/60 space-y-1.5">
-              <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-bold text-[#15803D] tracking-wider">
+              <span className="inline-flex items-center gap-1.5 text-[10px] uppercase font-bold text-[#1C184B] tracking-wider">
                 <UserCheck className="w-3 h-3" aria-hidden="true" />
                 Facturé à
               </span>
@@ -369,7 +369,7 @@ export default function InvoiceDetailPage() {
               <span className="text-[10px] uppercase font-bold text-neutral-500 block mb-0.5">
                 Devise & TVA
               </span>
-              <span className="font-bold text-[#15803D]">
+              <span className="font-bold text-[#1C184B]">
                 {invoice.currency} • TVA {invoiceVatRate}%
               </span>
             </div>
@@ -444,7 +444,7 @@ export default function InvoiceDetailPage() {
 
               <div className="flex justify-between items-center pt-2.5 border-t border-neutral-200 text-sm font-black text-[#0F172A]">
                 <span>Total TTC</span>
-                <span className="font-mono text-base text-[#15803D] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/70">
+                <span className="font-mono text-base text-[#1C184B] bg-emerald-50 px-2.5 py-1 rounded-lg border border-emerald-200/70">
                   {formatMoney(invoice.total, invoice.currency || "CDF")}
                 </span>
               </div>
@@ -453,7 +453,7 @@ export default function InvoiceDetailPage() {
                 <div className="pt-2 border-t border-dashed border-neutral-200 space-y-1 text-[11px]">
                   <div className="flex justify-between text-neutral-600">
                     <span>Déjà réglé</span>
-                    <span className="font-mono font-semibold text-[#15803D]">
+                    <span className="font-mono font-semibold text-[#1C184B]">
                       -{formatMoney(invoice.amountPaid, invoice.currency || "CDF")}
                     </span>
                   </div>

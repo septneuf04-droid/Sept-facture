@@ -183,7 +183,7 @@ export default function EditInvoicePage() {
           </Link>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Enregistrer les modifications</span>
@@ -268,7 +268,7 @@ export default function EditInvoicePage() {
             <button
               type="button"
               onClick={handleAddItem}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] text-xs font-bold hover:bg-blue-100"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#5B64E0] dark:text-[#4ADE80] text-xs font-bold hover:bg-blue-100"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Ajouter une ligne</span>
@@ -353,7 +353,7 @@ export default function EditInvoicePage() {
                       <span className="text-[10px] font-semibold text-neutral-400 uppercase">
                         Total HT
                       </span>
-                      <span className="text-xs font-bold text-[#16A34A] dark:text-[#4ADE80]">
+                      <span className="text-xs font-bold text-[#5B64E0] dark:text-[#4ADE80]">
                         {formatMoney(lineTotal, currency)}
                       </span>
                     </div>
@@ -384,7 +384,7 @@ export default function EditInvoicePage() {
             <span className="font-bold text-[#0F172A] dark:text-white">
               Total TTC
             </span>
-            <span className="text-base font-extrabold text-[#16A34A] dark:text-[#4ADE80]">
+            <span className="text-base font-extrabold text-[#5B64E0] dark:text-[#4ADE80]">
               {formatMoney(totals.total, currency)}
             </span>
           </div>

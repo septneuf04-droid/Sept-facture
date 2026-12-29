@@ -14,7 +14,7 @@ export default function AppLayout({
       <SupabaseSyncProvider>
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#16A34A] focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#7C85FF] focus:text-[#1C184B] focus:text-xs focus:font-bold focus:shadow-lg"
         >
           Aller au contenu principal
         </a>

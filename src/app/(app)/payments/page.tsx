@@ -92,7 +92,7 @@ export default function PaymentsPage() {
 
           <Link
             href="/invoices"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Encaisser Facture</span>
@@ -134,7 +134,7 @@ export default function PaymentsPage() {
               placeholder="Rechercher réf, client..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
+              className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#7C85FF] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
             />
           </div>
 
@@ -193,7 +193,7 @@ export default function PaymentsPage() {
                 </span>
                 <Link
                   href={`/invoices/${p.invoiceId}`}
-                  className="font-mono text-xs font-semibold text-[#16A34A] dark:text-[#4ADE80] hover:underline flex items-center gap-1"
+                  className="font-mono text-xs font-semibold text-[#5B64E0] dark:text-[#4ADE80] hover:underline flex items-center gap-1"
                 >
                   <span>{p.invoiceNumber}</span>
                   <ArrowUpRight className="w-3 h-3" />
@@ -240,7 +240,7 @@ export default function PaymentsPage() {
                   <td className="py-3 px-5">
                     <Link
                       href={`/invoices/${p.invoiceId}`}
-                      className="font-mono text-[#16A34A] dark:text-[#4ADE80] hover:underline"
+                      className="font-mono text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
                     >
                       {p.invoiceNumber}
                     </Link>

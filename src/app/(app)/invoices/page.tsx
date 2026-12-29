@@ -98,7 +98,7 @@ export default function InvoicesPage() {
 
         <Link
           href="/invoices/new"
-          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-[11px] sm:text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all w-full sm:w-auto"
+          className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-[11px] sm:text-xs font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all w-full sm:w-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Créer facture</span>
@@ -132,7 +132,7 @@ export default function InvoicesPage() {
                 className={cn(
                   "text-[10px] px-1.5 py-0.2 rounded-full",
                   activeTab === tab.id
-                    ? "bg-blue-100 dark:bg-emerald-900/60 text-[#16A34A] dark:text-[#4ADE80] font-bold"
+                    ? "bg-blue-100 dark:bg-emerald-900/60 text-[#5B64E0] dark:text-[#4ADE80] font-bold"
                     : "bg-neutral-200/60 dark:bg-neutral-700 text-neutral-600 dark:text-neutral-300"
                 )}
               >
@@ -150,7 +150,7 @@ export default function InvoicesPage() {
             placeholder="Rechercher par nom de client..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
+            className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#7C85FF] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
           />
         </div>
       </div>
@@ -172,7 +172,7 @@ export default function InvoicesPage() {
               <div className="flex items-center justify-between gap-2">
                 <Link
                   href={`/invoices/${inv.id}`}
-                  className="font-mono font-bold text-xs text-[#16A34A] dark:text-[#4ADE80] hover:underline"
+                  className="font-mono font-bold text-xs text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
                 >
                   {inv.number || "BROUILLON"}
                 </Link>
@@ -188,7 +188,7 @@ export default function InvoicesPage() {
               <div>
                 <Link
                   href={`/invoices/${inv.id}`}
-                  className="text-xs font-bold text-neutral-900 dark:text-white block hover:text-[#16A34A]"
+                  className="text-xs font-bold text-neutral-900 dark:text-white block hover:text-[#5B64E0]"
                 >
                   {inv.client?.name || "Client non assigné"}
                 </Link>
@@ -213,7 +213,7 @@ export default function InvoicesPage() {
                   <button
                     type="button"
                     onClick={() => setSelectedInvoiceForWhatsApp(inv)}
-                    className="h-10 px-3 rounded-xl bg-emerald-50 text-[#15803D] text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
+                    className="h-10 px-3 rounded-xl bg-emerald-50 text-[#1C184B] text-xs font-bold hover:bg-emerald-100 transition-colors flex items-center gap-1.5"
                     title="Envoyer par WhatsApp"
                   >
                     <MessageCircle className="w-3.5 h-3.5" aria-hidden="true" />
@@ -232,7 +232,7 @@ export default function InvoicesPage() {
                     <button
                       type="button"
                       onClick={() => handleSendInvoice(inv.id, inv.number)}
-                      className="h-10 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-colors flex items-center gap-1.5"
+                      className="h-10 px-3 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold transition-colors flex items-center gap-1.5"
                     >
                       <Send className="w-3.5 h-3.5" aria-hidden="true" />
                       <span>Envoyer</span>
@@ -276,7 +276,7 @@ export default function InvoicesPage() {
                     <td className="py-3.5 px-5 font-mono font-bold text-neutral-900 dark:text-white">
                       <Link
                         href={`/invoices/${inv.id}`}
-                        className="hover:text-[#16A34A] dark:hover:text-[#4ADE80]"
+                        className="hover:text-[#5B64E0] dark:hover:text-[#4ADE80]"
                       >
                         {inv.number || "BROUILLON"}
                       </Link>
@@ -285,7 +285,7 @@ export default function InvoicesPage() {
                     <td className="py-3.5 px-5 font-semibold text-neutral-900 dark:text-white">
                       <Link
                         href={`/invoices/${inv.id}`}
-                        className="hover:text-[#16A34A] dark:hover:text-[#4ADE80]"
+                        className="hover:text-[#5B64E0] dark:hover:text-[#4ADE80]"
                       >
                         {inv.client?.name || "Client non assigné"}
                       </Link>
@@ -338,7 +338,7 @@ export default function InvoicesPage() {
                               e.stopPropagation();
                               handleSendInvoice(inv.id, inv.number);
                             }}
-                            className="w-8 h-8 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-[#16A34A] dark:text-[#4ADE80] flex items-center justify-center transition-colors"
+                            className="w-8 h-8 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/40 hover:bg-emerald-100 text-[#5B64E0] dark:text-[#4ADE80] flex items-center justify-center transition-colors"
                             title="Envoyer la facture"
                             aria-label={`Marquer la facture ${inv.number || "brouillon"} comme envoyée`}
                           >

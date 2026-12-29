@@ -92,7 +92,7 @@ export default function SignUpPage() {
         <div className="pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold transition-all shadow-sm"
           >
             <span>Aller à la connexion</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -229,7 +229,7 @@ export default function SignUpPage() {
               aria-live="polite"
               className={`text-[11px] font-medium px-1 ${
                 password === confirmPassword
-                  ? "text-[#15803D] dark:text-[#4ADE80]"
+                  ? "text-[#1C184B] dark:text-[#4ADE80]"
                   : "text-rose-500"
               }`}
             >
@@ -247,15 +247,15 @@ export default function SignUpPage() {
             type="checkbox"
             checked={acceptTerms}
             onChange={(e) => setAcceptTerms(e.target.checked)}
-            className="mt-0.5 rounded border-neutral-300 text-[#16A34A] focus:ring-[#16A34A]"
+            className="mt-0.5 rounded border-neutral-300 text-[#5B64E0] focus:ring-[#7C85FF]"
           />
           <label htmlFor="accept-terms" className="leading-snug select-none cursor-pointer">
             J&apos;accepte les{" "}
-            <Link href="/terms" className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline">
+            <Link href="/terms" className="text-[#5B64E0] dark:text-[#4ADE80] font-semibold hover:underline">
               Conditions Générales
             </Link>{" "}
             et la{" "}
-            <Link href="/privacy" className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline">
+            <Link href="/privacy" className="text-[#5B64E0] dark:text-[#4ADE80] font-semibold hover:underline">
               Politique de Confidentialité
             </Link>
             .
@@ -266,7 +266,7 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-[13px] font-bold transition-all shadow-sm shadow-emerald-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full py-3.5 px-4 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs sm:text-[13px] font-bold transition-all shadow-sm shadow-[#7C85FF]/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isLoading ? (
             <>
@@ -287,7 +287,7 @@ export default function SignUpPage() {
         Vous avez déjà un compte ?{" "}
         <Link
           href="/login"
-          className="font-bold text-[#16A34A] dark:text-[#4ADE80] hover:underline"
+          className="font-bold text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
         >
           Se connecter
         </Link>

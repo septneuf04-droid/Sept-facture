@@ -84,7 +84,7 @@ export default function BillingPage() {
         <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 shadow-2xs space-y-2">
           <div className="flex justify-between items-center text-xs font-semibold text-neutral-700 dark:text-neutral-200">
             <span className="flex items-center gap-1.5">
-              <FileText className="w-4 h-4 text-[#16A34A] dark:text-[#4ADE80]" />
+              <FileText className="w-4 h-4 text-[#5B64E0] dark:text-[#4ADE80]" />
               Factures ce mois-ci
             </span>
             <span className="font-bold text-neutral-900 dark:text-white">
@@ -92,7 +92,7 @@ export default function BillingPage() {
             </span>
           </div>
           <div className="w-full h-2 rounded-full bg-neutral-100 dark:bg-neutral-800 overflow-hidden">
-            <div className="h-full bg-[#16A34A] rounded-full w-full" />
+            <div className="h-full bg-[#7C85FF] rounded-full w-full" />
           </div>
           <p className="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium flex items-center gap-1">
             <Check className="w-3.5 h-3.5 shrink-0" />

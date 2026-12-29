@@ -37,7 +37,7 @@ export function BrandLogo({
     <div className={cn("inline-flex items-center gap-2.5 group", className)}>
       <div
         className={cn(
-          "relative bg-gradient-to-br from-[#22C55E] via-[#16A34A] to-[#0F766E] text-white flex items-center justify-center shrink-0 shadow-sm shadow-emerald-600/25 ring-1 ring-inset ring-white/25 transition-transform duration-200 group-hover:scale-105",
+          "relative bg-gradient-to-br from-[#7C85FF] via-[#6B74F5] to-[#4EA0FF] text-[#1C184B] flex items-center justify-center shrink-0 shadow-sm shadow-[#7C85FF]/30 ring-1 ring-inset ring-white/35 transition-transform duration-200 group-hover:scale-105",
           boxSize
         )}
       >
@@ -79,7 +79,7 @@ export function BrandLogo({
             textSize
           )}
         >
-          Sept<span className="text-[#16A34A]">-facture</span>
+          Sept<span className="text-[#5B64E0]">-facture</span>
         </span>
         {subtitle && (
           <p className="text-[10px] text-neutral-500 font-medium truncate mt-0.5">

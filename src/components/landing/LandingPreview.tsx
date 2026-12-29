@@ -15,7 +15,7 @@ export function LandingPreview() {
       />
 
       {/* Carte Bancaire Corporate */}
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0B1324] via-[#064E3B] to-[#15803D] text-white p-6 sm:p-7 shadow-[0_24px_50px_-12px_rgba(6,78,59,0.45)] border border-white/15 space-y-7">
+      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#4338CA] text-white p-6 sm:p-7 shadow-[0_24px_50px_-12px_rgba(67,56,202,0.42)] border border-white/15 space-y-7">
         {/* Reflets géométriques subtils */}
         <div
           aria-hidden="true"
@@ -23,7 +23,7 @@ export function LandingPreview() {
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-20 -left-12 w-44 h-44 rounded-full bg-emerald-300/10 blur-xl pointer-events-none"
+          className="absolute -bottom-20 -left-12 w-44 h-44 rounded-full bg-indigo-400/15 blur-xl pointer-events-none"
         />
 
         {/* Ligne supérieure : Marque, sans-contact et sélecteur de devise */}
@@ -49,7 +49,7 @@ export function LandingPreview() {
               onClick={() => setCurrency("CDF")}
               className={`px-3 py-1 rounded-full transition-all ${
                 currency === "CDF"
-                  ? "bg-white text-[#064E3B] shadow-xs"
+                  ? "bg-white text-[#312E81] shadow-xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -61,7 +61,7 @@ export function LandingPreview() {
               onClick={() => setCurrency("USD")}
               className={`px-3 py-1 rounded-full transition-all ${
                 currency === "USD"
-                  ? "bg-white text-[#064E3B] shadow-xs"
+                  ? "bg-white text-[#312E81] shadow-xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -73,7 +73,7 @@ export function LandingPreview() {
         {/* Puce EMV métallique + Solde bidevise */}
         <div className="relative flex items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1 min-w-0">
-            <span className="text-[11px] uppercase tracking-widest text-emerald-100/80 font-medium block">
+            <span className="text-[11px] uppercase tracking-widest text-indigo-100/80 font-medium block">
               Trésorerie facturée
             </span>
             <div className="text-xl sm:text-3xl font-black font-mono tracking-tight text-white truncate">
