@@ -32,7 +32,7 @@ export default function AppLayout({
             <main
               id="main-content"
               tabIndex={-1}
-              className="flex-1 flex flex-col min-w-0 overflow-y-auto focus:outline-none"
+              className="flex-1 flex flex-col min-w-0 focus:outline-none"
             >
               <div className="w-full max-w-[1400px] mx-auto flex-1 flex flex-col">
                 {children}

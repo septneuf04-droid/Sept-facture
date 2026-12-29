@@ -49,8 +49,6 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
 }
 
 body {
@@ -59,8 +57,7 @@ body {
   font-family: "Poppins", "Encode Sans Semi Expanded", system-ui, -apple-system, sans-serif;
   min-height: 100vh;
   min-height: 100dvh;
-  overflow-x: hidden;
-  overscroll-behavior-y: none;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -webkit-tap-highlight-color: transparent;
 }
