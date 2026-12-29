@@ -60,7 +60,7 @@ export function LandingMobileMenu() {
           <Link
             href="/signup"
             onClick={() => setOpen(false)}
-            className="py-2.5 text-center text-xs font-bold bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] rounded-xl transition-colors"
+            className="py-2.5 text-center text-xs font-bold bg-black hover:bg-neutral-800 text-white rounded-xl transition-colors"
           >
             Démarrer
           </Link>

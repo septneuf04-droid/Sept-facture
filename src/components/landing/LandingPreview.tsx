@@ -11,11 +11,11 @@ export function LandingPreview() {
       {/* Halo discret derrière la carte */}
       <div
         aria-hidden="true"
-        className="absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-emerald-500/20 via-emerald-400/5 to-teal-500/20 blur-2xl pointer-events-none"
+        className="absolute -inset-3 sm:-inset-4 rounded-[32px] sm:rounded-[36px] bg-gradient-to-tr from-black/15 via-[#00C850]/10 to-[#EEAF00]/15 blur-2xl pointer-events-none"
       />
 
       {/* Carte Bancaire Corporate */}
-      <div className="relative overflow-hidden rounded-[26px] bg-gradient-to-br from-[#0F172A] via-[#1E1B4B] to-[#4338CA] text-white p-6 sm:p-7 shadow-[0_24px_50px_-12px_rgba(67,56,202,0.42)] border border-white/15 space-y-7">
+      <div className="relative overflow-hidden rounded-[22px] sm:rounded-[26px] bg-gradient-to-br from-[#000000] via-[#030712] to-[#1F2937] text-white p-5 sm:p-7 shadow-[0_20px_45px_-12px_rgba(0,0,0,0.45)] border border-white/15 space-y-5 sm:space-y-7">
         {/* Reflets géométriques subtils */}
         <div
           aria-hidden="true"
@@ -23,7 +23,7 @@ export function LandingPreview() {
         />
         <div
           aria-hidden="true"
-          className="absolute -bottom-20 -left-12 w-44 h-44 rounded-full bg-indigo-400/15 blur-xl pointer-events-none"
+          className="absolute -bottom-20 -left-12 w-44 h-44 rounded-full bg-[#00C850]/10 blur-xl pointer-events-none"
         />
 
         {/* Ligne supérieure : Marque, sans-contact et sélecteur de devise */}
@@ -49,7 +49,7 @@ export function LandingPreview() {
               onClick={() => setCurrency("CDF")}
               className={`px-3 py-1 rounded-full transition-all ${
                 currency === "CDF"
-                  ? "bg-white text-[#312E81] shadow-xs"
+                  ? "bg-white text-black shadow-xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -61,7 +61,7 @@ export function LandingPreview() {
               onClick={() => setCurrency("USD")}
               className={`px-3 py-1 rounded-full transition-all ${
                 currency === "USD"
-                  ? "bg-white text-[#312E81] shadow-xs"
+                  ? "bg-white text-black shadow-xs"
                   : "text-white/80 hover:text-white"
               }`}
             >
@@ -73,10 +73,10 @@ export function LandingPreview() {
         {/* Puce EMV métallique + Solde bidevise */}
         <div className="relative flex items-center justify-between gap-3 sm:gap-4">
           <div className="space-y-1 min-w-0">
-            <span className="text-[11px] uppercase tracking-widest text-indigo-100/80 font-medium block">
+            <span className="text-[11px] uppercase tracking-widest text-neutral-300 font-medium block">
               Trésorerie facturée
             </span>
-            <div className="text-xl sm:text-3xl font-black font-mono tracking-tight text-white truncate">
+            <div className="text-2xl sm:text-3xl font-black font-mono tracking-tight text-white truncate">
               {currency === "USD" ? "$14,250.00" : "40 612 500 FC"}
             </div>
           </div>
@@ -100,7 +100,7 @@ export function LandingPreview() {
 
           <div className="flex items-end justify-between gap-3 pt-2 border-t border-white/10">
             <div className="min-w-0 space-y-0.5">
-              <span className="text-[10px] uppercase tracking-wider text-emerald-100/70 block">
+              <span className="text-[10px] uppercase tracking-wider text-neutral-400 block">
                 Titulaire • Taux 1$ = 2 850 FC
               </span>
               <span className="text-xs font-bold tracking-wide uppercase text-white truncate block">
@@ -110,12 +110,12 @@ export function LandingPreview() {
 
             {/* Emblème double cercle type carte bancaire */}
             <div className="flex items-center gap-2 shrink-0">
-              <span className="font-mono text-xs font-extrabold text-emerald-100">
+              <span className="font-mono text-xs font-extrabold text-white">
                 {currency}
               </span>
               <div className="flex items-center" aria-hidden="true">
-                <span className="w-6 h-6 rounded-full bg-emerald-400/90" />
-                <span className="w-6 h-6 rounded-full bg-white/80 -ml-2.5 backdrop-blur-xs" />
+                <span className="w-6 h-6 rounded-full bg-[#00C850]/90" />
+                <span className="w-6 h-6 rounded-full bg-[#EEAF00]/90 -ml-2.5 backdrop-blur-xs" />
               </div>
             </div>
           </div>

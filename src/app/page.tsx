@@ -41,10 +41,10 @@ const PILLARS = [
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-indigo-100 selection:text-indigo-950">
+    <div className="min-h-screen bg-white text-[#171717] flex flex-col font-sans selection:bg-neutral-900 selection:text-white">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-[#7C85FF] focus:text-[#1C184B] focus:text-xs focus:font-bold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-xl focus:bg-black focus:text-white focus:text-xs focus:font-bold focus:shadow-lg"
       >
         Aller au contenu principal
       </a>
@@ -91,7 +91,7 @@ export default function LandingPage() {
             </Link>
             <Link
               href="/signup"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-[13px] font-bold shadow-xs active:scale-95 transition-all"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-black hover:bg-neutral-800 text-white text-[13px] font-bold shadow-xs active:scale-95 transition-all"
             >
               <span>Démarrer</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -106,54 +106,65 @@ export default function LandingPage() {
         {/* ======================================================== */}
         {/* 2. HERO ASYMÉTRIQUE AVEC TRAME FINTECH SUBTILE           */}
         {/* ======================================================== */}
-        <section className="relative overflow-hidden py-10 sm:py-20 lg:py-24 bg-white">
-          {/* Trame de points subtile + halo émeraude */}
+        <section className="relative overflow-hidden pt-6 pb-10 sm:py-20 lg:py-24 bg-white">
+          {/* Trame de points subtile + halo luxury */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_40%,transparent_80%)] pointer-events-none"
+            className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px] opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_80%)] pointer-events-none"
           />
           <div
             aria-hidden="true"
-            className="absolute -top-24 right-0 w-[520px] h-[520px] rounded-full bg-[#7C85FF]/15 blur-3xl pointer-events-none"
+            className="absolute -top-20 left-1/2 -translate-x-1/2 lg:left-auto lg:translate-x-0 lg:right-0 w-[340px] sm:w-[520px] h-[340px] sm:h-[520px] rounded-full bg-neutral-900/5 blur-3xl pointer-events-none"
           />
 
-          <div className="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center animate-smooth-enter">
+          <div className="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-12 gap-7 sm:gap-10 lg:gap-14 items-center animate-smooth-enter">
             {/* Colonne Gauche */}
-            <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-black text-[#171717] tracking-[-0.03em] leading-[1.08]">
+            <div className="lg:col-span-6 space-y-4 sm:space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-100 border border-neutral-200 text-[11px] sm:text-xs font-bold text-neutral-900">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#00C850] animate-pulse" aria-hidden="true" />
+                <span>Facturation bidevise • CDF &amp; USD</span>
+              </div>
+
+              <h1 className="text-[32px] sm:text-5xl lg:text-[56px] font-black text-[#101828] tracking-[-0.03em] leading-[1.08]">
                 Facturez en{" "}
-                <span className="text-[#5B64E0] underline decoration-[#7C85FF]/70 decoration-4 underline-offset-8">
+                <span className="text-black underline decoration-[#00C850] decoration-4 underline-offset-4 sm:underline-offset-8">
                   CDF
                 </span>{" "}
                 et{" "}
-                <span className="text-[#5B64E0] underline decoration-[#7C85FF]/70 decoration-4 underline-offset-8">
+                <span className="text-black underline decoration-[#EEAF00] decoration-4 underline-offset-4 sm:underline-offset-8">
                   USD
                 </span>
                 , sans effort.
               </h1>
 
-              <p className="text-base sm:text-[17px] text-neutral-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
-                Émettez vos factures bidevises conformes, calculez la TVA à 16% automatiquement et suivez vos encaissements en un seul endroit.
+              <p className="text-sm sm:text-[17px] text-neutral-600 max-w-lg mx-auto lg:mx-0 leading-relaxed">
+                Émettez vos factures conformes, calculez la TVA automatiquement et suivez vos encaissements en un clin d&apos;œil.
               </p>
 
-              <div className="pt-2 flex justify-center lg:justify-start">
+              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
                 <Link
                   href="/signup"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-sm font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-black hover:bg-neutral-800 text-white text-sm font-bold shadow-md shadow-black/15 active:scale-95 transition-all"
                 >
                   <span>Créer un compte gratuit</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
+                <Link
+                  href="/login"
+                  className="sm:hidden w-full inline-flex items-center justify-center px-6 py-3 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm font-semibold active:scale-95 transition-all"
+                >
+                  Se connecter
+                </Link>
               </div>
 
-              <div className="flex items-center justify-center lg:justify-start gap-6 text-xs text-neutral-600 pt-1">
+              <div className="flex items-center justify-center lg:justify-start gap-5 sm:gap-6 text-[11px] sm:text-xs text-neutral-600 pt-0.5">
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Check className="w-3.5 h-3.5 text-[#5B64E0]" aria-hidden="true" />
+                  <Check className="w-3.5 h-3.5 text-[#00C850]" aria-hidden="true" />
                   100% Gratuit
                 </span>
                 <span className="flex items-center gap-1.5 font-medium">
-                  <Check className="w-3.5 h-3.5 text-[#5B64E0]" aria-hidden="true" />
-                  Export PDF & WhatsApp
+                  <Check className="w-3.5 h-3.5 text-[#00C850]" aria-hidden="true" />
+                  Export PDF &amp; WhatsApp
                 </span>
               </div>
             </div>
@@ -186,8 +197,8 @@ export default function LandingPage() {
         {/* ======================================================== */}
         {/* 4. 3 PILIERS ESSENTIELS                                  */}
         {/* ======================================================== */}
-        <section id="features" className="scroll-mt-20 py-20 sm:py-28 bg-white">
-          <SmoothSection className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        <section id="features" className="scroll-mt-20 py-14 sm:py-24 bg-white">
+          <SmoothSection className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-8 sm:space-y-12">
             <div className="max-w-xl space-y-2.5">
               <h2 className="text-2xl sm:text-3xl font-black text-[#171717] tracking-tight">
                 L&apos;essentiel pour facturer en RDC
@@ -201,7 +212,7 @@ export default function LandingPage() {
               {/* Ligne de progression subtile reliant les 3 étapes sur desktop */}
               <div
                 aria-hidden="true"
-                className="hidden md:block absolute top-12 left-16 right-16 h-px bg-gradient-to-r from-indigo-200 via-neutral-200 to-indigo-200 pointer-events-none"
+                className="hidden md:block absolute top-12 left-16 right-16 h-px bg-gradient-to-r from-neutral-300 via-neutral-200 to-neutral-300 pointer-events-none"
               />
               {PILLARS.map((item) => {
                 const Icon = item.icon;
@@ -209,16 +220,16 @@ export default function LandingPage() {
                   <div
                     key={item.step}
                     id={item.id}
-                    className="relative p-7 rounded-2xl border border-neutral-200/90 bg-white hover:border-indigo-400/80 hover:-translate-y-0.5 hover:shadow-md transition-all space-y-5"
+                    className="relative p-5 sm:p-7 rounded-2xl border border-neutral-200/90 bg-white hover:border-black/40 hover:-translate-y-0.5 hover:shadow-md transition-all space-y-4 sm:space-y-5"
                   >
                     <div className="flex items-center justify-between">
                       <div
-                        className="w-10 h-10 rounded-xl bg-[#7C85FF]/15 text-[#5B64E0] border border-[#7C85FF]/25 flex items-center justify-center"
+                        className="w-10 h-10 rounded-xl bg-neutral-100 text-black border border-neutral-200 flex items-center justify-center"
                         aria-hidden="true"
                       >
                         <Icon className="w-5 h-5" />
                       </div>
-                      <span className="font-mono text-xs font-bold text-[#1C184B] bg-[#7C85FF]/20 px-2 py-0.5 rounded-md">
+                      <span className="font-mono text-xs font-bold text-black bg-neutral-100 border border-neutral-200 px-2 py-0.5 rounded-md">
                         {item.step}
                       </span>
                     </div>
@@ -258,7 +269,7 @@ export default function LandingPage() {
 
               <div className="flex flex-wrap gap-2.5 pt-1 text-xs">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 text-neutral-700 font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" aria-hidden="true" />
+                  <MapPin className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
                   <span>Route Kazembe, Péniel, Kolwezi</span>
                 </span>
 
@@ -266,17 +277,17 @@ export default function LandingPage() {
                   href="https://wa.me/243976208355?text=Bonjour%20Sept-facture"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-indigo-300 text-neutral-800 hover:text-[#4338CA] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-black/40 text-neutral-800 hover:text-black font-medium transition-colors"
                 >
-                  <MessageCircle className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" aria-hidden="true" />
+                  <MessageCircle className="w-3.5 h-3.5 text-[#00C850] shrink-0" aria-hidden="true" />
                   <span>+243 976 208 355</span>
                 </a>
 
                 <a
                   href="mailto:septneuf04@gmail.com"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-indigo-300 text-neutral-800 hover:text-[#4338CA] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-black/40 text-neutral-800 hover:text-black font-medium transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#4F46E5] shrink-0" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
                   <span>septneuf04@gmail.com</span>
                 </a>
               </div>
@@ -289,22 +300,22 @@ export default function LandingPage() {
               </h2>
               <ul className="space-y-2.5 text-[13px] text-neutral-700">
                 <li>
-                  <a href="#features" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <a href="#features" className="hover:text-black font-medium transition-colors">
                     Fonctionnalités
                   </a>
                 </li>
                 <li>
-                  <a href="#paiements" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <a href="#paiements" className="hover:text-black font-medium transition-colors">
                     Paiements
                   </a>
                 </li>
                 <li>
-                  <Link href="/login" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <Link href="/login" className="hover:text-black font-medium transition-colors">
                     Se connecter
                   </Link>
                 </li>
                 <li>
-                  <Link href="/signup" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <Link href="/signup" className="hover:text-black font-medium transition-colors">
                     Créer un compte
                   </Link>
                 </li>
@@ -318,12 +329,12 @@ export default function LandingPage() {
               </h2>
               <ul className="space-y-2.5 text-[13px] text-neutral-700">
                 <li>
-                  <Link href="/terms" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <Link href="/terms" className="hover:text-black font-medium transition-colors">
                     Conditions Générales
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="hover:text-[#4338CA] font-medium transition-colors">
+                  <Link href="/privacy" className="hover:text-black font-medium transition-colors">
                     Politique de Confidentialité
                   </Link>
                 </li>

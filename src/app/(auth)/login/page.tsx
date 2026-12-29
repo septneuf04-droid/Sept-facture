@@ -120,7 +120,7 @@ export default function LoginPage() {
                   setIsForgotView(false);
                   setResetSent(false);
                 }}
-                className="text-xs font-semibold text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
+                className="text-xs font-semibold text-[#000000] dark:text-[#4ADE80] hover:underline"
               >
                 Retour à la connexion
               </button>
@@ -156,7 +156,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isResetting}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold transition-all shadow-sm disabled:opacity-50"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#000000] hover:bg-[#171717] text-[#FFFFFF] text-xs font-bold transition-all shadow-sm disabled:opacity-50"
                 >
                   {isResetting ? "Envoi..." : "Envoyer le lien"}
                 </button>
@@ -178,7 +178,7 @@ export default function LoginPage() {
 
           {infoMessage && (
             <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5" role="status">
-              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#5B64E0]" aria-hidden="true" />
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#000000]" aria-hidden="true" />
               <span className="flex-1">{infoMessage}</span>
             </div>
           )}
@@ -228,7 +228,7 @@ export default function LoginPage() {
                   setResetEmail(email);
                   setIsForgotView(true);
                 }}
-                className="text-xs text-[#5B64E0] dark:text-[#4ADE80] hover:underline font-semibold"
+                className="text-xs text-[#000000] dark:text-[#4ADE80] hover:underline font-semibold"
               >
                 Mot de passe oublié ?
               </button>
@@ -237,7 +237,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 px-4 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs font-bold transition-all shadow-sm shadow-[#7C85FF]/25 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-xl bg-[#000000] hover:bg-[#171717] text-[#FFFFFF] text-xs font-bold transition-all shadow-sm shadow-black/15 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
@@ -257,7 +257,7 @@ export default function LoginPage() {
             Pas encore de compte ?{" "}
             <Link
               href="/signup"
-              className="font-bold text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
+              className="font-bold text-[#000000] dark:text-[#4ADE80] hover:underline"
             >
               Créer un compte
             </Link>

@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/Toaster";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#7C85FF",
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
@@ -45,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-theme="luxury">
+    <html lang="fr" data-theme="wireframe">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -54,7 +54,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased bg-base-200 text-base-content selection:bg-indigo-100 selection:text-indigo-950">
+      <body className="font-sans antialiased bg-base-200 text-base-content selection:bg-neutral-900 selection:text-white">
         {children}
         <Toaster />
       </body>

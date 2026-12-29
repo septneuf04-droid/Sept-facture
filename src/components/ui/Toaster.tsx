@@ -34,7 +34,7 @@ export function Toaster() {
         className="pointer-events-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#171717] dark:bg-white text-white dark:text-[#171717] text-xs font-semibold shadow-lg border border-neutral-800 dark:border-neutral-200 cursor-pointer"
       >
         {isSuccess ? (
-          <CheckCircle2 className="w-4 h-4 text-[#4ADE80] dark:text-[#5B64E0] shrink-0" aria-hidden="true" />
+          <CheckCircle2 className="w-4 h-4 text-[#4ADE80] dark:text-[#000000] shrink-0" aria-hidden="true" />
         ) : isError ? (
           <AlertCircle className="w-4 h-4 text-rose-400 dark:text-rose-600 shrink-0" aria-hidden="true" />
         ) : (

@@ -90,7 +90,7 @@ export function CompanySwitcher() {
             <span className="text-xs font-bold text-neutral-900 leading-tight truncate max-w-[85px] sm:max-w-[190px]">
               {activeCompany.name}
             </span>
-            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#1C184B] border border-emerald-200/70 text-[10px] font-mono font-bold">
+            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#000000] border border-emerald-200/70 text-[10px] font-mono font-bold">
               {activeCompany.defaultCurrency}
             </span>
           </div>
@@ -100,8 +100,8 @@ export function CompanySwitcher() {
         </div>
         <ChevronDown
           className={cn(
-            "w-3.5 h-3.5 text-neutral-400 group-hover:text-[#5B64E0] transition-transform shrink-0",
-            isOpen && "rotate-180 text-[#5B64E0]"
+            "w-3.5 h-3.5 text-neutral-400 group-hover:text-[#000000] transition-transform shrink-0",
+            isOpen && "rotate-180 text-[#000000]"
           )}
           aria-hidden="true"
         />
@@ -113,10 +113,10 @@ export function CompanySwitcher() {
             <>
               <div className="px-2.5 py-1.5 mb-1.5 text-[10px] font-bold text-neutral-500 uppercase tracking-wider flex items-center justify-between border-b border-neutral-100">
                 <span className="flex items-center gap-1.5">
-                  <Building2 className="w-3.5 h-3.5 text-[#5B64E0]" aria-hidden="true" />
+                  <Building2 className="w-3.5 h-3.5 text-[#000000]" aria-hidden="true" />
                   Mes Entreprises
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#1C184B] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#000000] font-bold">
                   {companies.length}
                 </span>
               </div>
@@ -136,7 +136,7 @@ export function CompanySwitcher() {
                       className={cn(
                         "w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-colors border",
                         isSelected
-                          ? "bg-emerald-50/70 border-emerald-200/80 text-[#1C184B] font-bold"
+                          ? "bg-emerald-50/70 border-emerald-200/80 text-[#000000] font-bold"
                           : "border-transparent text-neutral-700 hover:bg-neutral-50"
                       )}
                     >
@@ -145,7 +145,7 @@ export function CompanySwitcher() {
                           className={cn(
                             "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold border",
                             isSelected
-                              ? "bg-[#7C85FF] text-[#1C184B] border-[#7C85FF]"
+                              ? "bg-[#000000] text-[#FFFFFF] border-[#000000]"
                               : "bg-neutral-100 text-neutral-700 border-neutral-200"
                           )}
                         >
@@ -159,7 +159,7 @@ export function CompanySwitcher() {
                         </div>
                       </div>
                       {isSelected && (
-                        <Check className="w-4 h-4 text-[#5B64E0] shrink-0" aria-hidden="true" />
+                        <Check className="w-4 h-4 text-[#000000] shrink-0" aria-hidden="true" />
                       )}
                     </button>
                   );
@@ -171,7 +171,7 @@ export function CompanySwitcher() {
               <button
                 type="button"
                 onClick={() => setIsAddingCompany(true)}
-                className="w-full flex items-center justify-center gap-1.5 p-2.5 text-xs text-[#1C184B] bg-emerald-50 hover:bg-emerald-100 rounded-xl transition-colors font-bold"
+                className="w-full flex items-center justify-center gap-1.5 p-2.5 text-xs text-[#000000] bg-emerald-50 hover:bg-emerald-100 rounded-xl transition-colors font-bold"
               >
                 <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ajouter une entreprise</span>
@@ -243,7 +243,7 @@ export function CompanySwitcher() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 rounded-lg bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] font-bold text-[11px] shadow-sm shadow-[#7C85FF]/25"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#000000] hover:bg-[#171717] text-[#FFFFFF] font-bold text-[11px] shadow-sm shadow-black/15"
                 >
                   Créer
                 </button>

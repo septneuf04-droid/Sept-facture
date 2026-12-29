@@ -129,14 +129,14 @@ export function AppSidebar() {
                   className={cn(
                     "group relative flex items-center justify-between px-3 py-2.5 rounded-xl text-[13px] transition-all duration-150 active:scale-[0.98] min-h-[44px]",
                     isActive
-                      ? "bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200/80 dark:border-indigo-800/60 text-[#1C184B] dark:text-[#818CF8] font-semibold"
+                      ? "bg-neutral-100 dark:bg-neutral-800/80 border border-neutral-300/80 dark:border-neutral-700 text-black dark:text-white font-semibold"
                       : "border border-transparent text-neutral-600 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100/80 dark:hover:bg-neutral-800/60 font-medium"
                   )}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {isActive && (
                       <span
-                        className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-4 rounded-full bg-[#7C85FF] dark:bg-[#818CF8]"
+                        className="absolute left-1 top-1/2 -translate-y-1/2 w-1 h-4 rounded-full bg-black dark:bg-white"
                         aria-hidden="true"
                       />
                     )}
@@ -144,7 +144,7 @@ export function AppSidebar() {
                       className={cn(
                         "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors",
                         isActive
-                          ? "bg-white dark:bg-indigo-900/60 text-[#5B64E0] dark:text-[#818CF8] shadow-2xs"
+                          ? "bg-white dark:bg-neutral-900 text-black dark:text-white shadow-2xs"
                           : "bg-neutral-100/80 dark:bg-neutral-800/70 text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-white"
                       )}
                     >
@@ -158,7 +158,7 @@ export function AppSidebar() {
                       className={cn(
                         "text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-md shrink-0",
                         isActive
-                          ? "bg-white/90 dark:bg-emerald-900/80 text-[#1C184B] dark:text-[#4ADE80]"
+                          ? "bg-white/90 dark:bg-emerald-900/80 text-[#000000] dark:text-[#4ADE80]"
                           : "bg-neutral-100 dark:bg-neutral-800 text-neutral-500 dark:text-neutral-400"
                       )}
                     >
@@ -178,7 +178,7 @@ export function AppSidebar() {
         {user ? (
           <div className="flex items-center justify-between p-2.5 rounded-2xl bg-white dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] text-xs shadow-2xs">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-[#1C184B] dark:text-[#4ADE80] flex items-center justify-center font-bold text-xs shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-[#000000] dark:text-[#4ADE80] flex items-center justify-center font-bold text-xs shrink-0">
                 <User className="w-4 h-4" />
               </div>
               <div className="min-w-0">
@@ -206,7 +206,7 @@ export function AppSidebar() {
           <Link
             href="/login"
             onClick={() => setIsMobileMenuOpen(false)}
-            className="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#334155] text-neutral-600 dark:text-neutral-400 hover:text-[#5B64E0] dark:hover:text-[#4ADE80] hover:border-[#7C85FF] text-xs font-semibold transition-colors"
+            className="flex items-center justify-center gap-2 p-2.5 rounded-xl border border-dashed border-[#E2E8F0] dark:border-[#334155] text-neutral-600 dark:text-neutral-400 hover:text-[#000000] dark:hover:text-[#4ADE80] hover:border-[#000000] text-xs font-semibold transition-colors"
           >
             <LogIn className="w-3.5 h-3.5" />
             <span>Connexion Compte</span>

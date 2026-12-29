@@ -42,7 +42,7 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="space-y-6 text-center animate-in fade-in duration-200">
-      <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-[#5B64E0] dark:text-[#4ADE80] mx-auto flex items-center justify-center shadow-xs">
+      <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-[#000000] dark:text-[#4ADE80] mx-auto flex items-center justify-center shadow-xs">
         <Mail className="w-7 h-7" />
       </div>
 
@@ -102,7 +102,7 @@ export default function VerifyEmailPage() {
       <div className="pt-2">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#5B64E0] dark:text-[#4ADE80] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#000000] dark:text-[#4ADE80] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Retour à la page de connexion</span>

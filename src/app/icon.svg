@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="sf-bg" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#7C85FF" />
-      <stop offset="55%" stop-color="#6B74F5" />
-      <stop offset="100%" stop-color="#4EA0FF" />
+      <stop offset="0%" stop-color="#000000" />
+      <stop offset="55%" stop-color="#111827" />
+      <stop offset="100%" stop-color="#1F2937" />
     </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="url(#sf-bg)" />
@@ -11,20 +11,20 @@
   <g transform="translate(14 14) scale(1.5)">
     <path
       d="M6.5 3.5h8l4 4v13a1.5 1.5 0 0 1-1.5 1.5h-10.5A1.5 1.5 0 0 1 5 20.5V5a1.5 1.5 0 0 1 1.5-1.5Z"
-      stroke="#1C184B"
+      stroke="#FFFFFF"
       stroke-width="2"
       stroke-linejoin="round"
     />
     <path
       d="M14.5 3.5v4h4"
-      stroke="#1C184B"
+      stroke="#FFFFFF"
       stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
     <path
       d="M8.75 11.25h6.25l-3.75 6.5"
-      stroke="#1C184B"
+      stroke="#FFFFFF"
       stroke-width="2.3"
       stroke-linecap="round"
       stroke-linejoin="round"

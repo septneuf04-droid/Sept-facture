@@ -113,8 +113,8 @@ export default function DashboardPage() {
         label: "Payées",
         count: counts.paid,
         pct: Math.round((counts.paid / total) * 100),
-        barClass: "bg-[#7C85FF]",
-        textClass: "text-[#1C184B]",
+        barClass: "bg-[#000000]",
+        textClass: "text-[#000000]",
       },
       {
         key: "sent",
@@ -180,7 +180,7 @@ export default function DashboardPage() {
               className={cn(
                 "px-3 py-1.5 rounded-lg transition-colors",
                 activeCurrencyTab === "CDF"
-                  ? "bg-white text-[#1C184B] shadow-xs font-bold"
+                  ? "bg-white text-[#000000] shadow-xs font-bold"
                   : "text-neutral-600 hover:text-neutral-900"
               )}
             >
@@ -193,7 +193,7 @@ export default function DashboardPage() {
               className={cn(
                 "px-3 py-1.5 rounded-lg transition-colors",
                 activeCurrencyTab === "USD"
-                  ? "bg-white text-[#1C184B] shadow-xs font-bold"
+                  ? "bg-white text-[#000000] shadow-xs font-bold"
                   : "text-neutral-600 hover:text-neutral-900"
               )}
             >
@@ -203,7 +203,7 @@ export default function DashboardPage() {
 
           <Link
             href="/invoices/new"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#7C85FF] hover:bg-[#6B74F5] text-[#1C184B] text-xs sm:text-sm font-bold shadow-sm shadow-[#7C85FF]/25 active:scale-95 transition-all whitespace-nowrap"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#000000] hover:bg-[#171717] text-[#FFFFFF] text-xs sm:text-sm font-bold shadow-sm shadow-black/15 active:scale-95 transition-all whitespace-nowrap"
           >
             <Plus className="w-4 h-4" aria-hidden="true" />
             <span>Créer Facture</span>
@@ -216,14 +216,14 @@ export default function DashboardPage() {
         <div className="border border-neutral-200/90 border-t-2 border-t-[#4F46E5] rounded-2xl p-4 sm:p-5 bg-white space-y-2 shadow-2xs">
           <div className="flex justify-between items-center text-xs text-neutral-600 font-medium">
             <span className="truncate">Total Facturé</span>
-            <span className="p-1.5 rounded-lg bg-emerald-50 text-[#5B64E0]" aria-hidden="true">
+            <span className="p-1.5 rounded-lg bg-emerald-50 text-[#000000]" aria-hidden="true">
               <FileText className="w-4 h-4" />
             </span>
           </div>
           <div className="text-base sm:text-xl font-bold text-[#0F172A] truncate">
             <Money amount={stats.totalInvoiced} currency={activeCurrencyTab} size="xl" />
           </div>
-          <div className="text-xs text-[#1C184B] font-semibold flex items-center gap-1 truncate">
+          <div className="text-xs text-[#000000] font-semibold flex items-center gap-1 truncate">
             <TrendingUp className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
             <span>{allInvoices.length} factures</span>
           </div>
@@ -284,7 +284,7 @@ export default function DashboardPage() {
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="flex items-center gap-2.5">
-              <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#5B64E0] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#000000] flex items-center justify-center shrink-0">
                 <BarChart3 className="w-4 h-4" aria-hidden="true" />
               </span>
               <div>
@@ -303,7 +303,7 @@ export default function DashboardPage() {
                 Facturé
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <span className="w-2.5 h-2.5 rounded-sm bg-[#7C85FF]" aria-hidden="true" />
+                <span className="w-2.5 h-2.5 rounded-sm bg-[#000000]" aria-hidden="true" />
                 Encaissé
               </span>
             </div>
@@ -326,7 +326,7 @@ export default function DashboardPage() {
                     <div
                       title={`Encaissé (${row.label}) : ${formatMoney(row.collected, activeCurrencyTab)}`}
                       style={{ height: `${row.collected > 0 ? colPct : 4}%` }}
-                      className="w-3 sm:w-4 rounded-t-md bg-[#7C85FF] group-hover:bg-[#6B74F5] transition-all"
+                      className="w-3 sm:w-4 rounded-t-md bg-[#000000] group-hover:bg-[#171717] transition-all"
                     />
                   </div>
                   <span className="text-[11px] font-semibold text-neutral-600">
@@ -344,7 +344,7 @@ export default function DashboardPage() {
           className="border border-neutral-200/90 rounded-2xl p-5 sm:p-6 bg-white shadow-2xs space-y-5"
         >
           <div className="flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#5B64E0] flex items-center justify-center shrink-0">
+            <span className="w-8 h-8 rounded-xl bg-emerald-50 text-[#000000] flex items-center justify-center shrink-0">
               <PieChart className="w-4 h-4" aria-hidden="true" />
             </span>
             <div>
@@ -361,12 +361,12 @@ export default function DashboardPage() {
           <div className="p-3.5 rounded-xl bg-neutral-50 border border-neutral-200/70 space-y-2">
             <div className="flex items-center justify-between text-xs">
               <span className="font-semibold text-neutral-700">Taux de recouvrement</span>
-              <span className="font-mono font-black text-[#1C184B]">{stats.collectionRate}%</span>
+              <span className="font-mono font-black text-[#000000]">{stats.collectionRate}%</span>
             </div>
             <div className="w-full h-2.5 rounded-full bg-neutral-200 overflow-hidden">
               <div
                 style={{ width: `${Math.min(100, stats.collectionRate)}%` }}
-                className="h-full rounded-full bg-[#7C85FF] transition-all duration-300"
+                className="h-full rounded-full bg-[#000000] transition-all duration-300"
               />
             </div>
           </div>
@@ -408,7 +408,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/invoices"
-              className="text-xs font-semibold text-[#1C184B] hover:underline flex items-center gap-1"
+              className="text-xs font-semibold text-[#000000] hover:underline flex items-center gap-1"
             >
               <span>Voir tout</span>
               <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -459,7 +459,7 @@ export default function DashboardPage() {
                 {allInvoices.slice(0, 5).map((inv) => (
                   <tr key={inv.id} className="hover:bg-neutral-50/70 transition-colors">
                     <td className="py-3 font-mono font-semibold text-neutral-800">
-                      <Link href={`/invoices/${inv.id}`} className="hover:text-[#1C184B]">
+                      <Link href={`/invoices/${inv.id}`} className="hover:text-[#000000]">
                         {inv.number || "BROUILLON"}
                       </Link>
                     </td>
@@ -505,7 +505,7 @@ export default function DashboardPage() {
             </div>
             <Link
               href="/payments"
-              className="text-xs font-semibold text-[#1C184B] hover:underline"
+              className="text-xs font-semibold text-[#000000] hover:underline"
             >
               Tous →
             </Link>
@@ -518,7 +518,7 @@ export default function DashboardPage() {
                 className="flex items-center justify-between p-3 rounded-xl border border-neutral-200/70 bg-neutral-50/60"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#5B64E0] flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 rounded-lg bg-emerald-50 text-[#000000] flex items-center justify-center shrink-0">
                     <ArrowUp className="w-4 h-4" aria-hidden="true" />
                   </div>
                   <div className="min-w-0">
@@ -531,7 +531,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
                 <div className="text-right shrink-0 pl-2">
-                  <span className="text-xs font-bold text-[#1C184B] block">
+                  <span className="text-xs font-bold text-[#000000] block">
                     {formatMoney(p.amount, p.currency || activeCurrencyTab)}
                   </span>
                   <span className="text-[10px] text-neutral-500 font-mono">
@@ -545,7 +545,7 @@ export default function DashboardPage() {
           <div className="pt-2">
             <Link
               href="/invoices/new"
-              className="w-full py-2.5 rounded-xl border border-dashed border-neutral-300 text-xs font-semibold text-neutral-700 hover:text-[#1C184B] hover:border-[#7C85FF] transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl border border-dashed border-neutral-300 text-xs font-semibold text-neutral-700 hover:text-[#000000] hover:border-[#000000] transition-colors flex items-center justify-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Créer une Facture</span>
