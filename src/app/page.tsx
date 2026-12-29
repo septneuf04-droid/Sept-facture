@@ -248,23 +248,29 @@ export default function LandingPage() {
       {/* ======================================================== */}
       {/* 5. FOOTER ÉPURÉ & STRUCTURÉ                              */}
       {/* ======================================================== */}
-      <footer id="contact" className="scroll-mt-20 bg-neutral-50/90 text-[#171717] pt-16 pb-10 border-t border-neutral-200/80">
-        <SmoothSection className="max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
+      <footer id="contact" className="scroll-mt-20 relative overflow-hidden bg-[#030712] text-[#F8F9FB] pt-14 sm:pt-16 pb-10 border-t border-white/10">
+        {/* Liseré supérieur discret aux couleurs d'accent du thème */}
+        <div
+          aria-hidden="true"
+          className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#00C850]/70 to-[#EEAF00]/70"
+        />
+
+        <SmoothSection className="relative max-w-[1380px] mx-auto px-4 sm:px-6 lg:px-8 space-y-10 sm:space-y-12">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 sm:gap-10 lg:gap-12">
             {/* Marque & Coordonnées */}
             <div className="md:col-span-5 space-y-5">
-              <div className="space-y-2.5">
+              <div className="space-y-3">
                 <Link href="/" aria-label="Sept-facture - Accueil">
-                  <BrandLogo size="md" />
+                  <BrandLogo size="md" inverted />
                 </Link>
-                <p className="text-xs sm:text-[13px] text-neutral-600 max-w-sm leading-relaxed">
-                  Facturation bidevise CDF & USD et conformité fiscale pour les entreprises en RDC.
+                <p className="text-xs sm:text-[13px] text-neutral-400 max-w-sm leading-relaxed">
+                  Facturation bidevise CDF &amp; USD et conformité fiscale pour les entreprises en RDC.
                 </p>
               </div>
 
               <div className="flex flex-wrap gap-2.5 pt-1 text-xs">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 text-neutral-700 font-medium">
-                  <MapPin className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-neutral-200 font-medium">
+                  <MapPin className="w-3.5 h-3.5 text-[#EEAF00] shrink-0" aria-hidden="true" />
                   <span>Route Kazembe, Péniel, Kolwezi</span>
                 </span>
 
@@ -272,7 +278,7 @@ export default function LandingPage() {
                   href="https://wa.me/243976208355?text=Bonjour%20Sept-facture"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-black/40 text-neutral-800 hover:text-black font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#00C850]/60 text-neutral-200 hover:text-white font-medium transition-colors"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-[#00C850] shrink-0" aria-hidden="true" />
                   <span>+243 976 208 355</span>
@@ -280,9 +286,9 @@ export default function LandingPage() {
 
                 <a
                   href="mailto:septneuf04@gmail.com"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 hover:border-black/40 text-neutral-800 hover:text-black font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 text-neutral-200 hover:text-white font-medium transition-colors"
                 >
-                  <Mail className="w-3.5 h-3.5 text-black shrink-0" aria-hidden="true" />
+                  <Mail className="w-3.5 h-3.5 text-neutral-300 shrink-0" aria-hidden="true" />
                   <span>septneuf04@gmail.com</span>
                 </a>
               </div>
@@ -290,61 +296,65 @@ export default function LandingPage() {
 
             {/* Navigation */}
             <div className="md:col-span-3 space-y-3.5">
-              <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
+              <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                 Navigation
               </h2>
-              <ul className="space-y-2.5 text-[13px] text-neutral-700">
+              <ul className="space-y-2.5 text-[13px] text-neutral-300">
                 <li>
-                  <a href="#features" className="hover:text-black font-medium transition-colors">
+                  <a href="#features" className="hover:text-white font-medium transition-colors">
                     Fonctionnalités
                   </a>
                 </li>
                 <li>
-                  <a href="#paiements" className="hover:text-black font-medium transition-colors">
+                  <a href="#paiements" className="hover:text-white font-medium transition-colors">
                     Paiements
                   </a>
                 </li>
                 <li>
-                  <Link href="/login" className="hover:text-black font-medium transition-colors">
+                  <Link href="/login" className="hover:text-white font-medium transition-colors">
                     Se connecter
                   </Link>
                 </li>
                 <li>
-                  <Link href="/signup" className="hover:text-black font-medium transition-colors">
+                  <Link href="/signup" className="hover:text-white font-medium transition-colors">
                     Créer un compte
                   </Link>
                 </li>
               </ul>
             </div>
 
-            {/* Légal & Disponibilité */}
-            <div className="md:col-span-4 space-y-3.5">
-              <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-600">
-                Légal & Statut
+            {/* Légal & Accès rapide */}
+            <div className="md:col-span-4 space-y-4">
+              <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
+                Légal
               </h2>
-              <ul className="space-y-2.5 text-[13px] text-neutral-700">
+              <ul className="space-y-2.5 text-[13px] text-neutral-300">
                 <li>
-                  <Link href="/terms" className="hover:text-black font-medium transition-colors">
+                  <Link href="/terms" className="hover:text-white font-medium transition-colors">
                     Conditions Générales
                   </Link>
                 </li>
                 <li>
-                  <Link href="/privacy" className="hover:text-black font-medium transition-colors">
+                  <Link href="/privacy" className="hover:text-white font-medium transition-colors">
                     Politique de Confidentialité
                   </Link>
                 </li>
               </ul>
-              <div className="pt-2">
-                <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-neutral-200/80 text-xs font-semibold text-[#15803D]">
-                  <span className="w-2 h-2 rounded-full bg-[#16A34A] animate-pulse" aria-hidden="true" />
-                  Plateforme 100% opérationnelle
-                </span>
+
+              <div className="pt-1">
+                <Link
+                  href="/signup"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-[#030712] text-xs font-bold transition-all active:scale-95"
+                >
+                  <span>Démarrer gratuitement</span>
+                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </div>
 
           {/* Barre inférieure */}
-          <div className="pt-6 border-t border-neutral-200/80 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-600">
+          <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-400">
             <p>© 2026 Sept-facture. Tous droits réservés.</p>
             <p className="text-neutral-500">Kolwezi, Lualaba • RDC</p>
           </div>

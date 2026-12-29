@@ -113,28 +113,36 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  let user: { email_confirmed_at?: string | null } | null = null;
+  let isAuthenticated = false;
+  let isEmailVerified = true;
+
   try {
-    const authResult = await Promise.race([
-      supabase.auth.getUser(),
-      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    const { data, error } = await Promise.race([
+      supabase.auth.getClaims(),
+      new Promise<{ data: null; error: Error }>((resolve) =>
+        setTimeout(() => resolve({ data: null, error: new Error("timeout") }), 2000)
+      ),
     ]);
-    if (authResult && "data" in authResult) {
-      user = authResult.data.user;
+    if (!error && data?.claims?.sub) {
+      isAuthenticated = true;
+      const meta = data.claims.user_metadata as Record<string, unknown> | undefined;
+      if (meta && meta.email_verified === false) {
+        isEmailVerified = false;
+      }
     }
   } catch {
-    user = null;
+    isAuthenticated = false;
   }
 
   // Utilisateur non valide ou session expirée
-  if (!user && !isAuthRoute && !isPublicRoute && !isVerifyEmailRoute) {
+  if (!isAuthenticated && !isAuthRoute && !isPublicRoute && !isVerifyEmailRoute) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     return NextResponse.redirect(url);
   }
 
   // Utilisateur connecté mais email NON confirmé
-  if (user && !user.email_confirmed_at) {
+  if (isAuthenticated && !isEmailVerified) {
     if (!isVerifyEmailRoute && !isPublicRoute && !isAuthRoute) {
       const url = request.nextUrl.clone();
       url.pathname = "/verify-email";
@@ -143,7 +151,7 @@ export async function updateSession(request: NextRequest) {
   }
 
   // Utilisateur connecté ET confirmé tentant d'accéder aux pages de login/signup
-  if (user && user.email_confirmed_at && (isAuthRoute || isVerifyEmailRoute)) {
+  if (isAuthenticated && isEmailVerified && (isAuthRoute || isVerifyEmailRoute)) {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     return NextResponse.redirect(url);

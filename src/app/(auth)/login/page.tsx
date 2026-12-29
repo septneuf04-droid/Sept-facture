@@ -28,16 +28,15 @@ export default function LoginPage() {
   const { signInWithPassword, resetPasswordForEmail } = useAuth();
   const router = useRouter();
 
-  // Précharger le dashboard en arrière-plan pour une transition instantanée après connexion
+  // Vérifier les paramètres de confirmation email dans l'URL
   useEffect(() => {
-    router.prefetch("/dashboard");
     const params = new URLSearchParams(window.location.search);
     if (params.get("verified") === "true") {
       setInfoMessage("Votre email est confirmé. Vous pouvez maintenant vous connecter.");
     } else if (params.get("error") === "invalid_or_expired_token") {
       setErrorMessage("Le lien de confirmation est invalide ou a expiré.");
     }
-  }, [router]);
+  }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -65,7 +64,8 @@ export default function LoginPage() {
         }
         setIsLoading(false);
       } else {
-        router.replace("/dashboard");
+        // Navigation complète pour garantir l'envoi immédiat des cookies de session sans cache routeur obsolète
+        window.location.assign("/dashboard");
       }
     } catch {
       setErrorMessage("Une erreur inattendue est survenue.");

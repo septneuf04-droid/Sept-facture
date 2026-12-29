@@ -4,6 +4,7 @@ import { cn } from "@/lib/utils";
 interface BrandLogoProps {
   size?: "sm" | "md" | "lg";
   subtitle?: string;
+  inverted?: boolean;
   className?: string;
 }
 
@@ -14,6 +15,7 @@ interface BrandLogoProps {
 export function BrandLogo({
   size = "md",
   subtitle,
+  inverted = false,
   className,
 }: BrandLogoProps) {
   const boxSize =
@@ -37,7 +39,10 @@ export function BrandLogo({
     <div className={cn("inline-flex items-center gap-2.5 group", className)}>
       <div
         className={cn(
-          "relative bg-gradient-to-br from-[#000000] via-[#111827] to-[#1F2937] text-white flex items-center justify-center shrink-0 shadow-sm shadow-black/20 ring-1 ring-inset ring-white/15 transition-transform duration-200 group-hover:scale-105",
+          "relative flex items-center justify-center shrink-0 ring-1 ring-inset transition-transform duration-200 group-hover:scale-105",
+          inverted
+            ? "bg-white text-[#030712] shadow-sm shadow-white/10 ring-white/25"
+            : "bg-gradient-to-br from-[#000000] via-[#111827] to-[#1F2937] text-white shadow-sm shadow-black/20 ring-white/15",
           boxSize
         )}
       >
@@ -75,14 +80,15 @@ export function BrandLogo({
       <div className="min-w-0">
         <span
           className={cn(
-            "font-black tracking-tight text-[#0F172A] block leading-none",
+            "font-black tracking-tight block leading-none",
+            inverted ? "text-white" : "text-[#0F172A]",
             textSize
           )}
         >
-          Sept<span className="text-neutral-500 font-semibold">-facture</span>
+          Sept<span className={cn("font-semibold", inverted ? "text-neutral-400" : "text-neutral-500")}>-facture</span>
         </span>
         {subtitle && (
-          <p className="text-[10px] text-neutral-500 font-medium truncate mt-0.5">
+          <p className={cn("text-[10px] font-medium truncate mt-0.5", inverted ? "text-neutral-400" : "text-neutral-500")}>
             {subtitle}
           </p>
         )}
