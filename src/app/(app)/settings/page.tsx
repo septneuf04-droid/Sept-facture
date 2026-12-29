@@ -4,22 +4,21 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Save,
-  Upload,
-  Sparkles,
-  RotateCcw,
   Database,
   CheckCircle2,
   AlertCircle,
   RefreshCw,
   Building2,
   Plus,
-  Check,
   ArrowLeft,
+  ShieldCheck,
+  Receipt,
+  Coins,
 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { getActiveCompany, updateCompanyData } from "@/lib/data/companies";
 import { isSupabaseConfigured } from "@/lib/supabase/service";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 
 import { useHydrated } from "@/lib/useHydrated";
@@ -116,7 +115,8 @@ export default function SettingsPage() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
     const rateNum = parseFloat(exchangeRate) || 2850;
-    const vatNum = parseFloat(vatRate) || 16;
+    const parsedVat = parseFloat(vatRate);
+    const vatNum = Number.isFinite(parsedVat) && parsedVat >= 0 ? parsedVat : 16;
     const daysNum = parseInt(paymentDays, 10) || 30;
 
     updateCompanyData(company.id, {
@@ -160,51 +160,48 @@ export default function SettingsPage() {
   return (
     <form
       onSubmit={handleSave}
-      className="flex-1 p-4 sm:p-6 lg:p-8 space-y-5 sm:space-y-6 overflow-y-auto bg-white dark:bg-[#0F172A] transition-colors"
+      className="flex-1 p-4 sm:p-6 lg:p-9 space-y-5 sm:space-y-7 overflow-y-auto"
     >
       {/* Fil d'Ariane & Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#F1F5F9] dark:border-[#1E293B]">
-        <div>
-          <div className="flex items-center gap-1.5 text-xs text-neutral-400 font-medium mb-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-white via-white to-emerald-50/70 border border-neutral-200/80 shadow-2xs">
+        <div className="space-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-neutral-500 font-medium">
             <span>Configuration</span>
-            <span>&gt;</span>
-            <span className="text-neutral-700 dark:text-neutral-300 font-semibold">{company.name}</span>
+            <span aria-hidden="true">&gt;</span>
+            <span className="text-neutral-800 font-semibold">{company.name}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white tracking-tight">
+          <h1 className="text-xl sm:text-2xl font-black text-[#0F172A] tracking-tight">
             Paramètres Entreprise
           </h1>
-          <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
+          <p className="text-xs sm:text-sm text-neutral-600">
             Informations légales, fiscalité RDC et taux de change
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-          <Link
-            href="/settings/billing"
-            className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-200 shadow-2xs"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
-            <span>Mon Abonnement</span>
-          </Link>
-
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-sm font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all"
           >
-            <Save className="w-3.5 h-3.5" />
+            <Save className="w-4 h-4" aria-hidden="true" />
             <span>Enregistrer</span>
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-        {/* Colonne Principale (2/3) */}
-        <div className="lg:col-span-2 space-y-5 sm:space-y-6">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        {/* Colonne Principale (8/12) */}
+        <div className="lg:col-span-8 space-y-5 sm:space-y-6">
           {/* Identité de l'entreprise */}
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 sm:space-y-5 shadow-2xs">
-            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
-              Identité Commerciale
-            </h2>
+          <div className="border border-neutral-200/90 border-t-2 border-t-[#16A34A] rounded-2xl p-5 sm:p-6 bg-white space-y-4 sm:space-y-5 shadow-2xs">
+            <div className="flex items-center gap-2.5">
+              <span className="p-1.5 rounded-lg bg-emerald-50 text-[#16A34A]" aria-hidden="true">
+                <Building2 className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                Identité Commerciale
+              </h2>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
               <div className="notched-input-group">
@@ -277,10 +274,15 @@ export default function SettingsPage() {
           </div>
 
           {/* Identifiants Légaux RDC */}
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 sm:space-y-5 shadow-2xs">
-            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
-              Identifiants Fiscaux & Réglementaires RDC
-            </h2>
+          <div className="border border-neutral-200/90 border-t-2 border-t-teal-500 rounded-2xl p-5 sm:p-6 bg-white space-y-4 sm:space-y-5 shadow-2xs">
+            <div className="flex items-center gap-2.5">
+              <span className="p-1.5 rounded-lg bg-teal-50 text-teal-600" aria-hidden="true">
+                <ShieldCheck className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                Identifiants Fiscaux & Réglementaires RDC
+              </h2>
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
               <div className="notched-input-group">
@@ -323,25 +325,78 @@ export default function SettingsPage() {
               </div>
             </div>
           </div>
+
+          {/* Paramètres Facturation (déplacé ici pour équilibrer les 2 colonnes) */}
+          <div className="border border-neutral-200/90 border-t-2 border-t-amber-500 rounded-2xl p-5 sm:p-6 bg-white space-y-4 sm:space-y-5 shadow-2xs">
+            <div className="flex items-center gap-2.5">
+              <span className="p-1.5 rounded-lg bg-amber-50 text-amber-600" aria-hidden="true">
+                <Receipt className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                Paramètres Facturation
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5 sm:gap-4">
+              <div className="notched-input-group">
+                <label htmlFor="settings-vat" className="notched-label">Taux TVA (%)</label>
+                <input
+                  id="settings-vat"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="any"
+                  value={vatRate}
+                  onChange={(e) => setVatRate(e.target.value)}
+                  placeholder="16"
+                  className="notched-input"
+                />
+              </div>
+
+              <div className="notched-input-group">
+                <label htmlFor="settings-prefix" className="notched-label">Préfixe Facture</label>
+                <input
+                  id="settings-prefix"
+                  type="text"
+                  value={prefix}
+                  onChange={(e) => setPrefix(e.target.value)}
+                  placeholder="FAC"
+                  className="notched-input font-mono font-bold"
+                />
+              </div>
+
+              <div className="notched-input-group">
+                <label htmlFor="settings-days" className="notched-label">Délai (Jours)</label>
+                <input
+                  id="settings-days"
+                  type="number"
+                  value={paymentDays}
+                  onChange={(e) => setPaymentDays(e.target.value)}
+                  placeholder="30"
+                  className="notched-input"
+                />
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Colonne Droite (1/3) : Multi-entreprises, Taux de change & Facturation */}
-        <div className="space-y-5 sm:space-y-6">
+        {/* Colonne Droite (4/12) : Multi-entreprises, Taux de change & Supabase */}
+        <div className="lg:col-span-4 space-y-5 sm:space-y-6">
           {/* CARTE MULTI-ENTREPRISES & AJOUT DIRECT */}
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 shadow-2xs">
+          <div className="border border-neutral-200/90 rounded-2xl p-5 bg-white space-y-4 shadow-2xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="p-1.5 rounded-lg bg-emerald-50 text-[#16A34A]" aria-hidden="true">
                   <Building2 className="w-4 h-4" />
                 </span>
                 <div>
-                  <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
+                  <h2 className="text-sm font-bold text-[#0F172A]">
                     Mes Entreprises ({companies.length})
                   </h2>
-                  <p className="text-[10px] text-neutral-400">Gérez plusieurs structures</p>
+                  <p className="text-[11px] text-neutral-500">Gérez plusieurs structures</p>
                 </div>
               </div>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-[#15803D]">
                 Illimité
               </span>
             </div>
@@ -355,24 +410,24 @@ export default function SettingsPage() {
                       className={cn(
                         "flex items-center justify-between p-2.5 rounded-xl border transition-all text-xs",
                         c.id === activeCompanyId
-                          ? "bg-blue-50/80 dark:bg-blue-950/50 border-[#2563EB]/40 font-bold text-[#2563EB] dark:text-[#60A5FA]"
-                          : "bg-[#F8FAFC] dark:bg-[#0F172A] border-[#E2E8F0] dark:border-[#334155] text-neutral-700 dark:text-neutral-300"
+                          ? "bg-emerald-50/80 border-[#16A34A]/40 font-bold text-[#15803D]"
+                          : "bg-neutral-50/80 border-neutral-200 text-neutral-700"
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-6 h-6 rounded-lg bg-neutral-200 dark:bg-neutral-800 flex items-center justify-center font-bold text-[10px] shrink-0">
+                        <div className="w-6 h-6 rounded-lg bg-neutral-200/80 flex items-center justify-center font-bold text-[10px] shrink-0 text-neutral-800">
                           {c.name.slice(0, 1)}
                         </div>
                         <div className="min-w-0">
                           <div className="truncate">{c.name}</div>
-                          <div className="text-[10px] text-neutral-400 font-normal truncate">
+                          <div className="text-[10px] text-neutral-500 font-normal truncate">
                             {c.city} • {c.defaultCurrency}
                           </div>
                         </div>
                       </div>
 
                       {c.id === activeCompanyId ? (
-                        <span className="px-2 py-0.5 rounded-md bg-[#2563EB] text-white text-[10px] font-bold">
+                        <span className="px-2 py-0.5 rounded-md bg-[#16A34A] text-white text-[10px] font-bold">
                           Active
                         </span>
                       ) : (
@@ -382,7 +437,7 @@ export default function SettingsPage() {
                             setActiveCompanyId(c.id);
                             toast.info(`Bascule vers ${c.name}`);
                           }}
-                          className="px-2.5 py-1 rounded-lg border border-[#E2E8F0] dark:border-[#334155] hover:bg-white dark:hover:bg-neutral-800 text-[10px] font-semibold text-neutral-600 dark:text-neutral-300 transition-colors"
+                          className="px-2.5 py-1 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-50 text-[10px] font-semibold text-neutral-700 transition-colors"
                         >
                           Basculer
                         </button>
@@ -394,24 +449,24 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={() => setIsAddingNewCompany(true)}
-                  className="w-full flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 text-[#2563EB] dark:text-[#60A5FA] text-xs font-bold transition-all shadow-2xs"
+                  className="w-full flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#15803D] text-xs font-bold transition-colors shadow-2xs"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>Ajouter une nouvelle entreprise</span>
                 </button>
               </div>
             ) : (
-              <div className="p-3 rounded-xl border border-blue-200 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 space-y-3 animate-in fade-in">
-                <div className="flex items-center justify-between pb-1 border-b border-blue-200/60 dark:border-blue-900/60">
+              <div className="p-3.5 rounded-xl border border-emerald-200 bg-emerald-50/40 space-y-3">
+                <div className="flex items-center justify-between pb-1 border-b border-emerald-200/60">
                   <button
                     type="button"
                     onClick={() => setIsAddingNewCompany(false)}
-                    className="flex items-center gap-1 text-[11px] text-neutral-500 hover:text-neutral-900 dark:hover:text-white font-semibold"
+                    className="flex items-center gap-1 text-[11px] text-neutral-600 hover:text-neutral-900 font-semibold"
                   >
-                    <ArrowLeft className="w-3 h-3" />
+                    <ArrowLeft className="w-3 h-3" aria-hidden="true" />
                     <span>Retour</span>
                   </button>
-                  <span className="text-[11px] font-bold text-neutral-900 dark:text-white">Créer une entreprise</span>
+                  <span className="text-[11px] font-bold text-neutral-900">Créer une entreprise</span>
                 </div>
 
                 <div className="space-y-1">
@@ -419,10 +474,10 @@ export default function SettingsPage() {
                   <input
                     type="text"
                     required
-                    placeholder="Ex: Kinshasa Logistics SARL"
+                    placeholder="Ex: Kolwezi Logistics SARL"
                     value={newCompanyName}
                     onChange={(e) => setNewCompanyName(e.target.value)}
-                    className="w-full bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-3 py-2 text-xs text-neutral-900 dark:text-white focus:outline-none focus:border-[#2563EB]"
+                    className="w-full bg-white border border-neutral-200 rounded-xl px-3 py-2 text-xs text-neutral-900 focus:outline-none focus:border-[#16A34A]"
                     autoFocus
                   />
                 </div>
@@ -433,7 +488,7 @@ export default function SettingsPage() {
                     <select
                       value={newCompanyCity}
                       onChange={(e) => setNewCompanyCity(e.target.value)}
-                      className="w-full bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-2 py-1.5 text-xs text-neutral-900 dark:text-white"
+                      className="w-full bg-white border border-neutral-200 rounded-xl px-2 py-1.5 text-xs text-neutral-900"
                     >
                       <option value="Kolwezi">Kolwezi</option>
                       <option value="Kinshasa">Kinshasa</option>
@@ -448,7 +503,7 @@ export default function SettingsPage() {
                     <select
                       value={newCompanyCurrency}
                       onChange={(e) => setNewCompanyCurrency(e.target.value as "USD" | "CDF")}
-                      className="w-full bg-white dark:bg-[#0F172A] border border-[#E2E8F0] dark:border-[#334155] rounded-xl px-2 py-1.5 text-xs text-neutral-900 dark:text-white font-semibold"
+                      className="w-full bg-white border border-neutral-200 rounded-xl px-2 py-1.5 text-xs text-neutral-900 font-semibold"
                     >
                       <option value="USD">USD ($)</option>
                       <option value="CDF">CDF (FC)</option>
@@ -459,7 +514,7 @@ export default function SettingsPage() {
                 <button
                   type="button"
                   onClick={handleCreateCompanyFromSettings}
-                  className="w-full py-2 px-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
+                  className="w-full py-2 px-3 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all shadow-sm active:scale-95"
                 >
                   Confirmer et créer
                 </button>
@@ -467,10 +522,15 @@ export default function SettingsPage() {
             )}
           </div>
 
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 shadow-2xs">
-            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
-              Taux de Change & Devise
-            </h2>
+          <div className="border border-neutral-200/90 rounded-2xl p-5 bg-white space-y-4 shadow-2xs">
+            <div className="flex items-center gap-2.5">
+              <span className="p-1.5 rounded-lg bg-emerald-50 text-[#16A34A]" aria-hidden="true">
+                <Coins className="w-4 h-4" />
+              </span>
+              <h2 className="text-sm font-bold text-[#0F172A]">
+                Taux de Change & Devise
+              </h2>
+            </div>
 
             <div className="notched-input-group">
               <label htmlFor="settings-currency" className="notched-label">Devise Principale</label>
@@ -478,7 +538,7 @@ export default function SettingsPage() {
                 id="settings-currency"
                 value={defaultCurrency}
                 onChange={(e) => setDefaultCurrency(e.target.value as "USD" | "CDF")}
-                className="notched-input bg-white dark:bg-[#0F172A] font-semibold"
+                className="notched-input bg-white font-semibold"
               >
                 <option value="USD">USD ($)</option>
                 <option value="CDF">CDF (FC)</option>
@@ -499,93 +559,49 @@ export default function SettingsPage() {
               />
             </div>
 
-            <div className="p-3 rounded-xl bg-blue-50/60 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/60 text-[11px] text-blue-900 dark:text-blue-300 leading-relaxed">
-              <strong>Taux unique garanti :</strong> Toute mise à jour s&apos;applique immédiatement aux futurs paiements sans altérer l&apos;historique comptable.
-            </div>
-          </div>
-
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 shadow-2xs">
-            <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
-              Paramètres Facturation
-            </h2>
-
-            <div className="notched-input-group">
-              <label htmlFor="settings-vat" className="notched-label">Taux TVA Standard (%)</label>
-              <input
-                id="settings-vat"
-                type="number"
-                value={vatRate}
-                onChange={(e) => setVatRate(e.target.value)}
-                placeholder="16"
-                className="notched-input"
-              />
-            </div>
-
-            <div className="notched-input-group">
-              <label htmlFor="settings-prefix" className="notched-label">Préfixe Numérotation</label>
-              <input
-                id="settings-prefix"
-                type="text"
-                value={prefix}
-                onChange={(e) => setPrefix(e.target.value)}
-                placeholder="FAC"
-                className="notched-input font-mono font-bold"
-              />
-            </div>
-
-            <div className="notched-input-group">
-              <label htmlFor="settings-days" className="notched-label">Délai Règlement (Jours)</label>
-              <input
-                id="settings-days"
-                type="number"
-                value={paymentDays}
-                onChange={(e) => setPaymentDays(e.target.value)}
-                placeholder="30"
-                className="notched-input"
-              />
+            <div className="p-3 rounded-xl bg-emerald-50/70 border border-emerald-200/60 text-xs text-emerald-900 leading-relaxed">
+              <strong>Taux unique garanti :</strong> Toute mise à jour s&apos;applique aux futurs paiements sans altérer l&apos;historique.
             </div>
           </div>
 
           {/* Section Intégration Supabase */}
-          <div className="border border-[#E2E8F0] dark:border-[#1E293B] rounded-2xl p-4 sm:p-5 bg-white dark:bg-[#1E293B]/40 space-y-4 shadow-2xs">
+          <div className="border border-neutral-200/90 rounded-2xl p-5 bg-white space-y-4 shadow-2xs">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+                <span className="p-1.5 rounded-lg bg-emerald-50 text-[#16A34A]" aria-hidden="true">
                   <Database className="w-4 h-4" />
                 </span>
-                <h2 className="text-sm font-bold text-[#0F172A] dark:text-white">
-                  Base de Données Supabase
+                <h2 className="text-sm font-bold text-[#0F172A]">
+                  Base de Données
                 </h2>
               </div>
               {supabaseActive ? (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">
-                  <CheckCircle2 className="w-3 h-3" /> Connecté
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-[#15803D]">
+                  <CheckCircle2 className="w-3 h-3" aria-hidden="true" /> Connecté
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">
-                  <AlertCircle className="w-3 h-3" /> Non configuré
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                  <AlertCircle className="w-3 h-3" aria-hidden="true" /> Non configuré
                 </span>
               )}
             </div>
 
-            <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
+            <p className="text-xs text-neutral-600 leading-relaxed">
               {supabaseActive
-                ? "L'application est connectée à votre instance Supabase. Les entreprises, clients, factures et paiements sont synchronisés en temps réel avec PostgreSQL."
-                : "Renseignez vos clés dans le fichier .env.local (NEXT_PUBLIC_SUPABASE_URL et NEXT_PUBLIC_SUPABASE_ANON_KEY) et exécutez le script supabase/schema.sql."}
+                ? "Synchronisation temps réel active avec Supabase PostgreSQL."
+                : "Renseignez vos clés dans .env.local et exécutez supabase/schema.sql."}
             </p>
 
             {supabaseActive && (
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={handleSyncSupabase}
-                  disabled={isSyncing}
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-[#E2E8F0] dark:border-[#334155] bg-white dark:bg-[#1E293B] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-xs font-semibold text-neutral-700 dark:text-neutral-200 shadow-2xs transition-colors"
-                >
-                  <RefreshCw className={cn("w-3.5 h-3.5", isSyncing && "animate-spin")} />
-                  {isSyncing ? "Synchronisation en cours..." : "Recharger depuis Supabase"}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={handleSyncSupabase}
+                disabled={isSyncing}
+                className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-neutral-200 bg-white hover:bg-neutral-50 text-xs font-semibold text-neutral-700 shadow-2xs transition-colors"
+              >
+                <RefreshCw className={cn("w-3.5 h-3.5", isSyncing && "animate-spin")} aria-hidden="true" />
+                {isSyncing ? "Synchronisation..." : "Recharger depuis Supabase"}
+              </button>
             )}
           </div>
         </div>

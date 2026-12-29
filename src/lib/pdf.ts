@@ -1,6 +1,3 @@
-import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
-
 export interface GeneratePdfOptions {
   elementId?: string;
   filename?: string;
@@ -8,6 +5,7 @@ export interface GeneratePdfOptions {
 
 /**
  * Génère et télécharge un fichier PDF haute définition à partir d'un élément du DOM.
+ * Charge jsPDF et html2canvas dynamiquement uniquement au clic pour alléger le bundle initial.
  */
 export async function downloadInvoicePdf(
   elementId: string = "invoice-document",
@@ -19,6 +17,11 @@ export async function downloadInvoicePdf(
       console.error(`Élément #${elementId} introuvable pour la génération PDF`);
       return false;
     }
+
+    const [{ default: jsPDF }, { default: html2canvas }] = await Promise.all([
+      import("jspdf"),
+      import("html2canvas"),
+    ]);
 
     // Capture haute résolution (scale: 2 pour netteté d'impression Retina)
     const canvas = await (html2canvas as any)(element, {

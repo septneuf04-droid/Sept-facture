@@ -81,7 +81,7 @@ export function IconSidebar() {
         <Link
           href="/invoices/new"
           className="w-10 h-10 rounded-2xl bg-[#6C5CE7] hover:bg-[#5B4BD8] text-white flex items-center justify-center transition-all shadow-md shadow-[#6C5CE7]/30 hover:scale-105"
-          title="Nouvelle Facture"
+          title="Créer facture"
         >
           <PlusCircle className="w-5 h-5 stroke-[2]" />
         </Link>
@@ -115,7 +115,7 @@ export function IconSidebar() {
         <Link
           href="/invoices/new"
           className="w-10 h-10 rounded-full bg-[#6C5CE7] text-white flex items-center justify-center shadow-md shadow-[#6C5CE7]/30"
-          title="Nouvelle facture"
+          title="Créer facture"
         >
           <PlusCircle className="w-5 h-5 stroke-[2]" />
         </Link>

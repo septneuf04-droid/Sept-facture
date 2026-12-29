@@ -131,9 +131,15 @@ export const useAppStore = create<AppStore>()(
             getPaymentsFromSupabase(id),
           ]).then(([remoteClients, remoteInvoices, remotePayments]) => {
             set((state) => ({
-              clients: remoteClients && remoteClients.length > 0 ? remoteClients : state.clients,
-              invoices: remoteInvoices && remoteInvoices.length > 0 ? remoteInvoices : state.invoices,
-              payments: remotePayments && remotePayments.length > 0 ? remotePayments : state.payments,
+              clients: remoteClients !== null
+                ? [...state.clients.filter((c) => c.companyId !== id), ...remoteClients]
+                : state.clients,
+              invoices: remoteInvoices !== null
+                ? [...state.invoices.filter((i) => i.companyId !== id), ...remoteInvoices]
+                : state.invoices,
+              payments: remotePayments !== null
+                ? [...state.payments.filter((p) => p.companyId !== id), ...remotePayments]
+                : state.payments,
             }));
           });
         }
@@ -195,6 +201,10 @@ export const useAppStore = create<AppStore>()(
       },
 
       deleteClient: (id: string) => {
+        const hasInvoices = get().invoices.some((inv) => inv.clientId === id);
+        if (hasInvoices) {
+          return false;
+        }
         set((state) => ({
           clients: state.clients.filter((c) => c.id !== id),
         }));
@@ -207,8 +217,8 @@ export const useAppStore = create<AppStore>()(
         const company = companies.find((c) => c.id === activeCompanyId);
         if (!company) return { success: false, error: "Entreprise introuvable" };
 
-        // Recalcul des montants et de la TVA (16% par défaut en RDC)
-        const vatRateToUse = company.defaultVatRate || 16;
+        // Recalcul des montants et de la TVA (0% ou taux configuré autorisé)
+        const vatRateToUse = company.defaultVatRate ?? 16;
         const totals = calculateInvoiceTotals(data.items, vatRateToUse);
 
         const newId = `inv-${Date.now()}`;
@@ -270,7 +280,7 @@ export const useAppStore = create<AppStore>()(
         const invoice = invoices.find((inv) => inv.id === id);
         if (!invoice) return { success: false, error: "Facture introuvable" };
         const company = companies.find((c) => c.id === activeCompanyId);
-        const vatRateToUse = company?.defaultVatRate || 16;
+        const vatRateToUse = company?.defaultVatRate ?? 16;
 
         let updatedItems = invoice.items;
         let subtotal = invoice.subtotal;
@@ -492,9 +502,15 @@ export const useAppStore = create<AppStore>()(
             set((state) => ({
               companies: remoteCompanies,
               activeCompanyId: targetCompanyId,
-              clients: remoteClients && remoteClients.length > 0 ? remoteClients : state.clients,
-              invoices: remoteInvoices && remoteInvoices.length > 0 ? remoteInvoices : state.invoices,
-              payments: remotePayments && remotePayments.length > 0 ? remotePayments : state.payments,
+              clients: remoteClients !== null
+                ? [...state.clients.filter((c) => c.companyId !== targetCompanyId), ...remoteClients]
+                : state.clients,
+              invoices: remoteInvoices !== null
+                ? [...state.invoices.filter((i) => i.companyId !== targetCompanyId), ...remoteInvoices]
+                : state.invoices,
+              payments: remotePayments !== null
+                ? [...state.payments.filter((p) => p.companyId !== targetCompanyId), ...remotePayments]
+                : state.payments,
             }));
           }
         } catch (error) {

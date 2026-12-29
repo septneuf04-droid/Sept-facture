@@ -10,6 +10,7 @@ interface PasswordFieldProps {
   label: string;
   value: string;
   onChange: (val: string) => void;
+  placeholder?: string;
   autoComplete?: "new-password" | "current-password";
   error?: string;
   showStrengthMeter?: boolean;
@@ -21,6 +22,7 @@ export function PasswordField({
   label,
   value,
   onChange,
+  placeholder,
   autoComplete = "new-password",
   error,
   showStrengthMeter = false,
@@ -60,6 +62,7 @@ export function PasswordField({
             required
             value={value}
             onChange={(e) => onChange(e.target.value)}
+            placeholder={placeholder}
             autoComplete={autoComplete}
             aria-invalid={Boolean(error)}
             aria-describedby={`${id}-feedback`}

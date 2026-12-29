@@ -28,7 +28,10 @@ function mapCompanyFromDb(row: any): Company {
     defaultCurrency: row.default_currency,
     exchangeRate: Number(row.exchange_rate) || 2850,
     exchangeRateUpdatedAt: row.exchange_rate_updated_at || new Date().toISOString(),
-    defaultVatRate: Number(row.default_vat_rate) || 16,
+    defaultVatRate:
+      row.default_vat_rate !== null && row.default_vat_rate !== undefined
+        ? Number(row.default_vat_rate)
+        : 16,
     invoicePrefix: row.invoice_prefix || "FAC",
     paymentTermsDays: Number(row.payment_terms_days) || 30,
   };
@@ -131,7 +134,6 @@ export async function upsertCompanyToSupabase(company: Company): Promise<boolean
     rccm: company.rccm,
     id_nat: company.idNat,
     default_currency: company.defaultCurrency,
-    exchangeRate: company.exchangeRate,
     exchange_rate: company.exchangeRate,
     exchange_rate_updated_at: company.exchangeRateUpdatedAt,
     default_vat_rate: company.defaultVatRate,

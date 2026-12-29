@@ -1,8 +1,34 @@
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
+type ClassValue =
+  | string
+  | number
+  | bigint
+  | boolean
+  | undefined
+  | null
+  | ClassValue[]
+  | Record<string, boolean | undefined | null>;
 
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
+/**
+ * Utilitaire léger sans dépendance externe pour combiner des classes Tailwind CSS.
+ */
+export function cn(...inputs: ClassValue[]): string {
+  const classes: string[] = [];
+
+  for (const input of inputs) {
+    if (!input) continue;
+    if (typeof input === "string" || typeof input === "number") {
+      classes.push(String(input));
+    } else if (Array.isArray(input)) {
+      const nested = cn(...input);
+      if (nested) classes.push(nested);
+    } else if (typeof input === "object") {
+      for (const [key, value] of Object.entries(input)) {
+        if (value) classes.push(key);
+      }
+    }
+  }
+
+  return classes.join(" ");
 }
 
 /**
@@ -10,16 +36,14 @@ export function cn(...inputs: ClassValue[]) {
  */
 export function formatDate(dateStr?: string | null): string {
   if (!dateStr) return "-";
-  // Si déjà au format DD/MM/YYYY
   if (/^\d{2}\/\d{2}\/\d{4}$/.test(dateStr)) return dateStr;
-  
-  // Format YYYY-MM-DD
+
   const parts = dateStr.split("T")[0].split("-");
   if (parts.length === 3) {
     const [year, month, day] = parts;
     return `${day.padStart(2, "0")}/${month.padStart(2, "0")}/${year}`;
   }
-  
+
   return dateStr;
 }
 

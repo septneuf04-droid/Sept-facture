@@ -5,7 +5,7 @@ import { ChevronDown, Plus, Check, ArrowLeft, Building2 } from "lucide-react";
 import { useAppStore } from "@/lib/store";
 import { PLANS } from "@/lib/plans";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 export function CompanySwitcher() {
   const [isOpen, setIsOpen] = useState(false);
@@ -78,32 +78,50 @@ export function CompanySwitcher() {
           setIsOpen(!isOpen);
           setIsAddingCompany(false);
         }}
-        className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/80 dark:bg-[#1E293B] hover:bg-white dark:hover:bg-[#1E293B]/80 border border-neutral-200/70 dark:border-[#334155] shadow-xs transition-all text-left"
+        aria-expanded={isOpen}
+        aria-label="Changer d'entreprise"
+        className="group flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl sm:rounded-2xl bg-white hover:bg-emerald-50/40 border border-neutral-200/90 hover:border-emerald-300/80 shadow-2xs transition-all text-left min-h-[38px]"
       >
-        <div className="w-7 h-7 rounded-full bg-gradient-to-tr from-[#2563EB] to-[#1D4ED8] text-white flex items-center justify-center text-xs font-bold shadow-xs">
+        <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl bg-gradient-to-br from-[#16A34A] to-[#15803D] text-white flex items-center justify-center text-[11px] font-black shadow-xs shrink-0">
           {activeCompany.name.slice(0, 2).toUpperCase()}
         </div>
-        <div className="hidden sm:block">
-          <div className="text-xs font-bold text-neutral-900 dark:text-white leading-tight">
-            {activeCompany.name}
+        <div className="min-w-0">
+          <div className="flex items-center gap-1.5">
+            <span className="text-xs font-bold text-neutral-900 leading-tight truncate max-w-[85px] sm:max-w-[190px]">
+              {activeCompany.name}
+            </span>
+            <span className="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-emerald-50 text-[#15803D] border border-emerald-200/70 text-[10px] font-mono font-bold">
+              {activeCompany.defaultCurrency}
+            </span>
           </div>
-          <div className="text-[10px] text-neutral-400 font-medium">
-            {activeCompany.city} • {activeCompany.defaultCurrency}
+          <div className="hidden sm:block text-[11px] text-neutral-500 font-medium truncate">
+            {activeCompany.city}
           </div>
         </div>
-        <ChevronDown className={cn("w-3.5 h-3.5 text-neutral-400 ml-0.5 transition-transform", isOpen && "rotate-180")} />
+        <ChevronDown
+          className={cn(
+            "w-3.5 h-3.5 text-neutral-400 group-hover:text-[#16A34A] transition-transform shrink-0",
+            isOpen && "rotate-180 text-[#16A34A]"
+          )}
+          aria-hidden="true"
+        />
       </button>
 
       {isOpen && (
-        <div className="absolute left-0 mt-2 w-72 bg-white dark:bg-[#1E293B] rounded-2xl p-2.5 shadow-xl border border-[#E2E8F0] dark:border-[#334155] z-50 animate-in fade-in zoom-in-95 duration-150">
+        <div className="absolute right-0 mt-2 w-[min(20rem,calc(100vw-1.5rem))] bg-white rounded-2xl p-3 shadow-xl border border-neutral-200/90 z-50 animate-in fade-in zoom-in-95 duration-150">
           {!isAddingCompany ? (
             <>
-              <div className="px-3 py-1.5 text-[10px] font-bold text-neutral-400 dark:text-neutral-500 uppercase tracking-wider flex items-center justify-between">
-                <span>Mes Entreprises</span>
-                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">{companies.length} (Illimité)</span>
+              <div className="px-2.5 py-1.5 mb-1.5 text-[10px] font-bold text-neutral-500 uppercase tracking-wider flex items-center justify-between border-b border-neutral-100">
+                <span className="flex items-center gap-1.5">
+                  <Building2 className="w-3.5 h-3.5 text-[#16A34A]" aria-hidden="true" />
+                  Mes Entreprises
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-50 text-[#15803D] font-bold">
+                  {companies.length}
+                </span>
               </div>
 
-              <div className="space-y-1 max-h-56 overflow-y-auto">
+              <div className="space-y-1 max-h-60 overflow-y-auto">
                 {companies.map((company) => {
                   const isSelected = company.id === activeCompany.id;
                   return (
@@ -116,39 +134,46 @@ export function CompanySwitcher() {
                         toast.info(`Entreprise active : ${company.name}`);
                       }}
                       className={cn(
-                        "w-full flex items-center justify-between p-2 rounded-xl text-left transition-colors",
+                        "w-full flex items-center justify-between p-2.5 rounded-xl text-left transition-colors border",
                         isSelected
-                          ? "bg-blue-50/70 dark:bg-blue-950/50 text-[#2563EB] dark:text-[#60A5FA] font-bold"
-                          : "text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800/60"
+                          ? "bg-emerald-50/70 border-emerald-200/80 text-[#15803D] font-bold"
+                          : "border-transparent text-neutral-700 hover:bg-neutral-50"
                       )}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-7 h-7 rounded-lg bg-neutral-100 dark:bg-neutral-800 border border-neutral-200 dark:border-neutral-700 flex items-center justify-center shrink-0 text-xs font-bold text-neutral-700 dark:text-neutral-200">
-                          {company.name.slice(0, 1)}
+                        <div
+                          className={cn(
+                            "w-7 h-7 rounded-lg flex items-center justify-center shrink-0 text-xs font-bold border",
+                            isSelected
+                              ? "bg-[#16A34A] text-white border-[#16A34A]"
+                              : "bg-neutral-100 text-neutral-700 border-neutral-200"
+                          )}
+                        >
+                          {company.name.slice(0, 1).toUpperCase()}
                         </div>
                         <div className="min-w-0">
                           <div className="text-xs truncate">{company.name}</div>
-                          <div className="text-[10px] text-neutral-400 truncate">
-                            1 $ = {company.exchangeRate} FC
+                          <div className="text-[11px] text-neutral-500 font-normal truncate">
+                            {company.city} • 1 $ = {company.exchangeRate} FC
                           </div>
                         </div>
                       </div>
                       {isSelected && (
-                        <Check className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA] shrink-0" />
+                        <Check className="w-4 h-4 text-[#16A34A] shrink-0" aria-hidden="true" />
                       )}
                     </button>
                   );
                 })}
               </div>
 
-              <div className="my-1.5 border-t border-neutral-100 dark:border-neutral-800" />
+              <div className="my-2 border-t border-neutral-100" />
 
               <button
                 type="button"
                 onClick={() => setIsAddingCompany(true)}
-                className="w-full flex items-center gap-2 p-2 text-xs text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white rounded-xl hover:bg-neutral-50 dark:hover:bg-neutral-800 transition-colors font-medium"
+                className="w-full flex items-center justify-center gap-1.5 p-2.5 text-xs text-[#15803D] bg-emerald-50 hover:bg-emerald-100 rounded-xl transition-colors font-bold"
               >
-                <Plus className="w-4 h-4 text-neutral-400" />
+                <Plus className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Ajouter une entreprise</span>
               </button>
             </>
@@ -218,7 +243,7 @@ export function CompanySwitcher() {
                 </button>
                 <button
                   type="submit"
-                  className="px-3.5 py-1.5 rounded-lg bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-[11px] shadow-sm shadow-blue-500/20"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#16A34A] hover:bg-[#15803D] text-white font-bold text-[11px] shadow-sm shadow-emerald-500/20"
                 >
                   Créer
                 </button>

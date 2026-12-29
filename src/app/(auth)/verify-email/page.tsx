@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import Link from "next/link";
 import { Mail, CheckCircle2, RefreshCw, ArrowLeft } from "lucide-react";
 import { resendVerificationEmailAction } from "@/app/actions/auth";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 export default function VerifyEmailPage() {
   const [email, setEmail] = useState("");
@@ -42,7 +42,7 @@ export default function VerifyEmailPage() {
 
   return (
     <div className="space-y-6 text-center animate-in fade-in duration-200">
-      <div className="w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] mx-auto flex items-center justify-center shadow-xs">
+      <div className="w-14 h-14 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] mx-auto flex items-center justify-center shadow-xs">
         <Mail className="w-7 h-7" />
       </div>
 
@@ -102,7 +102,7 @@ export default function VerifyEmailPage() {
       <div className="pt-2">
         <Link
           href="/login"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#16A34A] dark:text-[#4ADE80] hover:underline"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Retour à la page de connexion</span>

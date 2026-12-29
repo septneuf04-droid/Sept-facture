@@ -16,12 +16,12 @@ import {
   Layers,
   Percent,
   Sparkles,
-  Flower2,
   Check,
   Eye,
   PenTool,
   ArrowLeft,
 } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { useAppStore } from "@/lib/store";
 import { getClients } from "@/lib/data/clients";
 import { createInvoiceData } from "@/lib/data/invoices";
@@ -29,7 +29,7 @@ import { getActiveCompany } from "@/lib/data/companies";
 import { formatMoney, calculateLineTotals, calculateInvoiceTotals, Currency } from "@/lib/money";
 import { formatDate, getTodayIsoDate, getDefaultDueDateIso } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 
 interface FormItem {
   id: string;
@@ -48,8 +48,11 @@ export default function CreateInvoicePage() {
   const [showPreview, setShowPreview] = useState(true);
   const [mobileTab, setMobileTab] = useState<"form" | "preview">("form");
 
-  const { activeCompanyId } = useAppStore();
-  const company = getActiveCompany();
+  const activeCompanyId = useAppStore((s) => s.activeCompanyId);
+  const companies = useAppStore((s) => s.companies);
+  const company =
+    companies.find((c) => c.id === activeCompanyId) || getActiveCompany();
+  const defaultVat = company.defaultVatRate ?? 16;
   const companyClients = getClients();
 
   const [currency, setCurrency] = useState<Currency>("CDF");
@@ -66,16 +69,21 @@ export default function CreateInvoicePage() {
       description: "Conception & Développement Web",
       quantity: 1,
       unitPrice: 2800000,
-      vatRate: 16,
+      vatRate: defaultVat,
     },
     {
       id: "2",
       description: "Hébergement Cloud & Sécurité (1 an)",
       quantity: 1,
       unitPrice: 850000,
-      vatRate: 16,
+      vatRate: defaultVat,
     },
   ]);
+
+  // Synchroniser le taux de TVA des lignes avec les paramètres de l'entreprise (hydratation / modification)
+  useEffect(() => {
+    setItems((prev) => prev.map((item) => ({ ...item, vatRate: defaultVat })));
+  }, [defaultVat]);
 
   const selectedClient =
     companyClients.find((c) => c.id === clientId) || companyClients[0];
@@ -88,7 +96,7 @@ export default function CreateInvoicePage() {
         description: "",
         quantity: 1,
         unitPrice: 0,
-        vatRate: 18,
+        vatRate: defaultVat,
       },
     ]);
   };
@@ -116,8 +124,8 @@ export default function CreateInvoicePage() {
     );
   };
 
-  // Calcul automatique du sous-total, de la TVA 18% et du total TTC
-  const totals = calculateInvoiceTotals(items, 16);
+  // Calcul automatique du sous-total, de la TVA configurée et du total TTC
+  const totals = calculateInvoiceTotals(items, defaultVat);
 
   const handleSubmit = (status: "draft" | "sent") => {
     if (!selectedClient) {
@@ -144,7 +152,7 @@ export default function CreateInvoicePage() {
         description: i.description,
         quantity: Number(i.quantity) || 1,
         unitPrice: Math.round(Number(i.unitPrice) || 0),
-        vatRate: 16,
+        vatRate: defaultVat,
       })),
     });
 
@@ -175,7 +183,7 @@ export default function CreateInvoicePage() {
             className={cn(
               "flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5",
               mobileTab === "form"
-                ? "bg-[#2563EB] text-white shadow-xs"
+                ? "bg-[#16A34A] text-white shadow-xs"
                 : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
             )}
           >
@@ -188,7 +196,7 @@ export default function CreateInvoicePage() {
             className={cn(
               "flex-1 py-2 rounded-lg text-xs font-bold transition-all flex items-center justify-center gap-1.5",
               mobileTab === "preview"
-                ? "bg-[#2563EB] text-white shadow-xs"
+                ? "bg-[#16A34A] text-white shadow-xs"
                 : "text-neutral-600 dark:text-neutral-400 hover:text-neutral-900"
             )}
           >
@@ -226,10 +234,10 @@ export default function CreateInvoicePage() {
           <div className="flex items-center justify-between gap-4">
             <div>
               <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white tracking-tight">
-                Nouvelle Facture
+                Créer Facture
               </h1>
               <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-0.5">
-                Remplissez les lignes de prestations. Facturation multidevise CDF & USD (TVA 16%).
+                Remplissez les lignes de prestations. Facturation multidevise CDF & USD (TVA {defaultVat}%).
               </p>
             </div>
 
@@ -243,7 +251,7 @@ export default function CreateInvoicePage() {
                 onClick={() => setShowPreview(!showPreview)}
                 className={cn(
                   "w-9 h-5 rounded-full transition-colors relative flex items-center p-0.5",
-                  showPreview ? "bg-[#2563EB]" : "bg-neutral-300 dark:bg-neutral-700"
+                  showPreview ? "bg-[#16A34A]" : "bg-neutral-300 dark:bg-neutral-700"
                 )}
               >
                 <div
@@ -271,7 +279,7 @@ export default function CreateInvoicePage() {
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     currency === "CDF"
-                      ? "bg-white dark:bg-[#1E293B] text-[#2563EB] dark:text-[#60A5FA] shadow-xs font-bold"
+                      ? "bg-white dark:bg-[#1E293B] text-[#16A34A] dark:text-[#4ADE80] shadow-xs font-bold"
                       : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
                   )}
                 >
@@ -283,7 +291,7 @@ export default function CreateInvoicePage() {
                   className={cn(
                     "px-3 py-1 rounded-lg transition-all",
                     currency === "USD"
-                      ? "bg-white dark:bg-[#1E293B] text-[#2563EB] dark:text-[#60A5FA] shadow-xs font-bold"
+                      ? "bg-white dark:bg-[#1E293B] text-[#16A34A] dark:text-[#4ADE80] shadow-xs font-bold"
                       : "text-neutral-500 hover:text-neutral-900 dark:hover:text-white"
                   )}
                 >
@@ -299,7 +307,7 @@ export default function CreateInvoicePage() {
               </label>
               <div className="relative flex items-center">
                 <div className="w-5 h-5 rounded-full bg-emerald-800 text-white flex items-center justify-center text-[10px] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none">
-                  <Flower2 className="w-3 h-3 text-emerald-200" />
+                  <User className="w-3 h-3 text-emerald-200" aria-hidden="true" />
                 </div>
                 <select
                   id="inv-client"
@@ -380,7 +388,7 @@ export default function CreateInvoicePage() {
               <button
                 type="button"
                 onClick={handleAddItem}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] text-xs font-bold hover:bg-blue-100 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] text-xs font-bold hover:bg-blue-100 transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Ajouter une ligne</span>
@@ -474,7 +482,7 @@ export default function CreateInvoicePage() {
                         <span className="text-[10px] font-semibold text-neutral-400 uppercase">
                           Total ligne HT
                         </span>
-                        <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]">
+                        <span className="text-xs font-bold text-[#16A34A] dark:text-[#4ADE80]">
                           {formatMoney(lineTotal, currency)}
                         </span>
                       </div>
@@ -488,7 +496,7 @@ export default function CreateInvoicePage() {
             <button
               type="button"
               onClick={handleAddItem}
-              className="w-full py-2.5 rounded-xl border border-dashed border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-[#2563EB] transition-colors flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl border border-dashed border-[#CBD5E1] dark:border-[#334155] text-xs font-semibold text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:border-[#16A34A] transition-colors flex items-center justify-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Ajouter une ligne de prestation</span>
@@ -510,7 +518,7 @@ export default function CreateInvoicePage() {
               </div>
 
               <div className="flex justify-between items-center text-neutral-600 dark:text-neutral-300">
-                <span>TVA (16%)</span>
+                <span>TVA ({defaultVat}%)</span>
                 <span className="font-semibold text-neutral-900 dark:text-white text-sm">
                   +{formatMoney(totals.vatTotal, currency)}
                 </span>
@@ -520,7 +528,7 @@ export default function CreateInvoicePage() {
                 <span className="font-bold text-[#0F172A] dark:text-white">
                   Total TTC à payer
                 </span>
-                <span className="text-base font-extrabold text-[#2563EB] dark:text-[#60A5FA]">
+                <span className="text-base font-extrabold text-[#16A34A] dark:text-[#4ADE80]">
                   {formatMoney(totals.total, currency)}
                 </span>
               </div>
@@ -541,7 +549,7 @@ export default function CreateInvoicePage() {
             <button
               type="button"
               onClick={() => handleSubmit("sent")}
-              className="flex-1 py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-md shadow-blue-500/20 active:scale-95 transition-all flex items-center justify-center gap-2"
+              className="flex-1 py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-md shadow-emerald-500/20 active:scale-95 transition-all flex items-center justify-center gap-2"
             >
               <Send className="w-4 h-4" />
               <span>Envoyer la facture</span>
@@ -563,7 +571,7 @@ export default function CreateInvoicePage() {
               <span className="text-xs font-bold text-neutral-500 dark:text-neutral-400">
                 Aperçu du document
               </span>
-              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-[#2563EB] dark:text-[#60A5FA]">
+              <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-emerald-900/60 text-[#16A34A] dark:text-[#4ADE80]">
                 Devise : {currency}
               </span>
             </div>
@@ -583,9 +591,7 @@ export default function CreateInvoicePage() {
                   </div>
                 </div>
 
-                <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-[#064E3B] text-white flex items-center justify-center shadow-xs shrink-0 font-bold">
-                  <Flower2 className="w-5 h-5 sm:w-6 sm:h-6 text-emerald-300" />
-                </div>
+                <BrandLogo size="sm" subtitle={company.name} />
               </div>
 
               <div className="grid grid-cols-2 gap-4 sm:gap-6 pt-4 border-t border-neutral-100 text-[11px]">
@@ -685,14 +691,14 @@ export default function CreateInvoicePage() {
                   </span>
                 </div>
                 <div className="flex justify-between text-neutral-500">
-                  <span>TVA (16%)</span>
+                  <span>TVA ({defaultVat}%)</span>
                   <span className="font-semibold text-neutral-800">
                     +{formatMoney(totals.vatTotal, currency)}
                   </span>
                 </div>
                 <div className="flex justify-between pt-2 border-t border-neutral-200 text-sm font-bold text-neutral-900">
                   <span>Total TTC</span>
-                  <span className="text-[#2563EB]">{formatMoney(totals.total, currency)}</span>
+                  <span className="text-[#16A34A]">{formatMoney(totals.total, currency)}</span>
                 </div>
               </div>
 

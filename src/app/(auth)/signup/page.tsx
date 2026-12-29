@@ -9,9 +9,8 @@ import {
   ArrowRight,
   AlertCircle,
   CheckCircle2,
-  Sparkles,
+  Loader2,
 } from "lucide-react";
-import { toast } from "sonner";
 import { registerUserAction } from "@/app/actions/auth";
 import { PasswordField } from "@/components/auth/PasswordField";
 
@@ -52,11 +51,9 @@ export default function SignUpPage() {
         if (result.fieldErrors) {
           setFieldErrors(result.fieldErrors);
         }
-        setErrorMessage(result.message || "Erreur de validation");
-        toast.error("Erreur lors de la création du compte");
+        setErrorMessage(result.message || "Veuillez vérifier les informations saisies.");
       } else {
         setIsSuccess(true);
-        toast.success("Compte initialisé !");
       }
     } catch {
       setErrorMessage("Une erreur inattendue est survenue.");
@@ -95,7 +92,7 @@ export default function SignUpPage() {
         <div className="pt-2">
           <Link
             href="/login"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all shadow-sm"
           >
             <span>Aller à la connexion</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -106,75 +103,76 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="space-y-5 animate-in fade-in duration-200">
+    <div className="space-y-6">
       {/* En-tête */}
       <div className="space-y-1.5 text-center">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] text-[11px] font-semibold mb-1">
-          <Sparkles className="w-3.5 h-3.5" />
-          <span>Inscription Sécurisée SaaS</span>
-        </div>
-        <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white tracking-tight">
-          Créer un compte Sept-facture
+        <h1 className="text-xl sm:text-2xl font-black text-[#0F172A] dark:text-white tracking-tight">
+          Créer votre compte
         </h1>
-        <p className="text-xs text-neutral-600 dark:text-neutral-400">
-          Facturation conforme RDC, gestion bidevise CDF & USD
+        <p className="text-xs sm:text-[13px] text-neutral-600 dark:text-neutral-400">
+          Démarrez gratuitement en moins d&apos;une minute
         </p>
       </div>
 
       {/* Message d'erreur global */}
       {errorMessage && (
-        <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2.5">
-          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+        <div
+          role="alert"
+          className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2.5"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" aria-hidden="true" />
           <span className="flex-1">{errorMessage}</span>
         </div>
       )}
 
       {/* Formulaire d'inscription */}
-      <form onSubmit={handleSignUp} className="space-y-3.5">
-        <div className="notched-input-group">
-          <label htmlFor="fullName" className="notched-label">
-            Nom complet *
-          </label>
-          <div className="relative">
-            <input
-              id="fullName"
-              name="fullName"
-              type="text"
-              required
-              value={fullName}
-              onChange={(e) => setFullName(e.target.value)}
-              placeholder="Ex: Jean Mukendi"
-              autoComplete="name"
-              className="notched-input text-neutral-900 dark:text-white"
-            />
-            <User className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+      <form onSubmit={handleSignUp} className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div className="notched-input-group">
+            <label htmlFor="fullName" className="notched-label">
+              Nom complet *
+            </label>
+            <div className="relative">
+              <input
+                id="fullName"
+                name="fullName"
+                type="text"
+                required
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                placeholder="Jean Mukendi"
+                autoComplete="name"
+                className="notched-input pr-10 text-neutral-900 dark:text-white"
+              />
+              <User className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            </div>
+            {fieldErrors.fullName && (
+              <p className="text-xs text-rose-500 font-medium mt-1">{fieldErrors.fullName}</p>
+            )}
           </div>
-          {fieldErrors.fullName && (
-            <p className="text-xs text-rose-500 font-medium mt-1">{fieldErrors.fullName}</p>
-          )}
-        </div>
 
-        <div className="notched-input-group">
-          <label htmlFor="companyName" className="notched-label">
-            Nom de votre entreprise *
-          </label>
-          <div className="relative">
-            <input
-              id="companyName"
-              name="companyName"
-              type="text"
-              required
-              value={companyName}
-              onChange={(e) => setCompanyName(e.target.value)}
-              placeholder="Ex: Katanga Mining Services SARL"
-              autoComplete="organization"
-              className="notched-input text-neutral-900 dark:text-white"
-            />
-            <Building2 className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+          <div className="notched-input-group">
+            <label htmlFor="companyName" className="notched-label">
+              Entreprise *
+            </label>
+            <div className="relative">
+              <input
+                id="companyName"
+                name="companyName"
+                type="text"
+                required
+                value={companyName}
+                onChange={(e) => setCompanyName(e.target.value)}
+                placeholder="Katanga Services"
+                autoComplete="organization"
+                className="notched-input pr-10 text-neutral-900 dark:text-white"
+              />
+              <Building2 className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
+            </div>
+            {fieldErrors.companyName && (
+              <p className="text-xs text-rose-500 font-medium mt-1">{fieldErrors.companyName}</p>
+            )}
           </div>
-          {fieldErrors.companyName && (
-            <p className="text-xs text-rose-500 font-medium mt-1">{fieldErrors.companyName}</p>
-          )}
         </div>
 
         <div className="notched-input-group">
@@ -191,9 +189,9 @@ export default function SignUpPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="contact@entreprise.cd"
               autoComplete="email"
-              className="notched-input text-neutral-900 dark:text-white"
+              className="notched-input pr-10 text-neutral-900 dark:text-white"
             />
-            <Mail className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Mail className="w-4 h-4 text-neutral-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true" />
           </div>
           {fieldErrors.email && (
             <p className="text-xs text-rose-500 font-medium mt-1">{fieldErrors.email}</p>
@@ -204,42 +202,60 @@ export default function SignUpPage() {
         <PasswordField
           id="signup-password"
           name="password"
-          label="Mot de passe robuste"
+          label="Mot de passe"
           value={password}
           onChange={setPassword}
+          placeholder="12 caractères minimum"
           autoComplete="new-password"
           error={fieldErrors.password}
           showStrengthMeter={true}
         />
 
         {/* Confirmation du mot de passe */}
-        <PasswordField
-          id="confirm-password"
-          name="confirmPassword"
-          label="Confirmer le mot de passe"
-          value={confirmPassword}
-          onChange={setConfirmPassword}
-          autoComplete="new-password"
-          error={fieldErrors.confirmPassword}
-          showStrengthMeter={false}
-        />
+        <div className="space-y-1">
+          <PasswordField
+            id="confirm-password"
+            name="confirmPassword"
+            label="Confirmer le mot de passe"
+            value={confirmPassword}
+            onChange={setConfirmPassword}
+            placeholder="Répétez le mot de passe"
+            autoComplete="new-password"
+            error={fieldErrors.confirmPassword}
+            showStrengthMeter={false}
+          />
+          {confirmPassword.length > 0 && !fieldErrors.confirmPassword && (
+            <p
+              aria-live="polite"
+              className={`text-[11px] font-medium px-1 ${
+                password === confirmPassword
+                  ? "text-[#15803D] dark:text-[#4ADE80]"
+                  : "text-rose-500"
+              }`}
+            >
+              {password === confirmPassword
+                ? "Les mots de passe correspondent"
+                : "Les mots de passe ne correspondent pas"}
+            </p>
+          )}
+        </div>
 
         {/* CGU */}
-        <div className="flex items-start gap-2 pt-1 text-xs text-neutral-600 dark:text-neutral-400">
+        <div className="flex items-start gap-2.5 pt-1 text-xs text-neutral-600 dark:text-neutral-400">
           <input
             id="accept-terms"
             type="checkbox"
             checked={acceptTerms}
             onChange={(e) => setAcceptTerms(e.target.checked)}
-            className="mt-0.5 rounded border-neutral-300 text-[#2563EB] focus:ring-[#2563EB]"
+            className="mt-0.5 rounded border-neutral-300 text-[#16A34A] focus:ring-[#16A34A]"
           />
           <label htmlFor="accept-terms" className="leading-snug select-none cursor-pointer">
             J&apos;accepte les{" "}
-            <Link href="/terms" className="text-[#2563EB] dark:text-[#60A5FA] font-medium hover:underline">
-              Conditions Générales d&apos;Utilisation
+            <Link href="/terms" className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline">
+              Conditions Générales
             </Link>{" "}
             et la{" "}
-            <Link href="/privacy" className="text-[#2563EB] dark:text-[#60A5FA] font-medium hover:underline">
+            <Link href="/privacy" className="text-[#16A34A] dark:text-[#4ADE80] font-semibold hover:underline">
               Politique de Confidentialité
             </Link>
             .
@@ -250,28 +266,28 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={isLoading}
-          className="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all shadow-sm shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+          className="w-full py-3.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs sm:text-[13px] font-bold transition-all shadow-sm shadow-emerald-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
         >
           {isLoading ? (
-            <div className="flex items-center gap-2">
-              <div className="w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-              <span>Création du compte en cours...</span>
-            </div>
+            <>
+              <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              <span>Création en cours...</span>
+            </>
           ) : (
             <>
               <span>Créer mon compte</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </>
           )}
         </button>
       </form>
 
       {/* Pied de page vers login */}
-      <div className="text-center text-xs text-neutral-500 dark:text-neutral-400 pt-1">
+      <div className="text-center text-xs text-neutral-600 dark:text-neutral-400 pt-3 border-t border-neutral-100 dark:border-neutral-800">
         Vous avez déjà un compte ?{" "}
         <Link
           href="/login"
-          className="font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+          className="font-bold text-[#16A34A] dark:text-[#4ADE80] hover:underline"
         >
           Se connecter
         </Link>

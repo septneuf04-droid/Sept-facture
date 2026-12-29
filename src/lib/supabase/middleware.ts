@@ -30,7 +30,7 @@ export async function updateSession(request: NextRequest) {
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml";
 
-  if (isCallback) {
+  if (isCallback || isPublicRoute) {
     return response;
   }
 
@@ -111,9 +111,18 @@ export async function updateSession(request: NextRequest) {
     },
   });
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  let user: { email_confirmed_at?: string | null } | null = null;
+  try {
+    const authResult = await Promise.race([
+      supabase.auth.getUser(),
+      new Promise<null>((resolve) => setTimeout(() => resolve(null), 2500)),
+    ]);
+    if (authResult && "data" in authResult) {
+      user = authResult.data.user;
+    }
+  } catch {
+    user = null;
+  }
 
   // Utilisateur non valide ou session expirée
   if (!user && !isAuthRoute && !isPublicRoute && !isVerifyEmailRoute) {

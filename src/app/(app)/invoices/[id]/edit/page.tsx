@@ -15,10 +15,11 @@ import {
 import { useAppStore } from "@/lib/store";
 import { getInvoiceById, updateInvoiceData } from "@/lib/data/invoices";
 import { getClients } from "@/lib/data/clients";
+import { getActiveCompany } from "@/lib/data/companies";
 import { formatMoney, calculateInvoiceTotals, Currency } from "@/lib/money";
 import { formatDate } from "@/lib/utils";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { InvoiceDetailSkeleton } from "@/components/ui/Skeleton";
 
 interface FormItem {
@@ -35,6 +36,7 @@ export default function EditInvoicePage() {
   const invoiceId = params?.id as string;
 
   const [mounted, setMounted] = useState(false);
+  const company = getActiveCompany();
   const companyClients = getClients();
   const invoice = getInvoiceById(invoiceId);
 
@@ -64,7 +66,7 @@ export default function EditInvoicePage() {
           description: i.description,
           quantity: i.quantity,
           unitPrice: i.unitPrice,
-          vatRate: i.vatRate || 16,
+          vatRate: i.vatRate ?? (company.defaultVatRate ?? 16),
         }))
       );
     }
@@ -74,6 +76,8 @@ export default function EditInvoicePage() {
     return <InvoiceDetailSkeleton />;
   }
 
+  const defaultVat = company.defaultVatRate ?? 16;
+
   const handleAddItem = () => {
     setItems([
       ...items,
@@ -82,7 +86,7 @@ export default function EditInvoicePage() {
         description: "",
         quantity: 1,
         unitPrice: 0,
-        vatRate: 16,
+        vatRate: defaultVat,
       },
     ]);
   };
@@ -110,7 +114,7 @@ export default function EditInvoicePage() {
     );
   };
 
-  const totals = calculateInvoiceTotals(items, 16);
+  const totals = calculateInvoiceTotals(items, defaultVat);
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
@@ -130,7 +134,7 @@ export default function EditInvoicePage() {
         description: i.description,
         quantity: Number(i.quantity) || 1,
         unitPrice: Math.round(Number(i.unitPrice) || 0),
-        vatRate: 16,
+        vatRate: i.vatRate ?? defaultVat,
       })),
     });
 
@@ -179,7 +183,7 @@ export default function EditInvoicePage() {
           </Link>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all"
           >
             <Save className="w-3.5 h-3.5" />
             <span>Enregistrer les modifications</span>
@@ -264,7 +268,7 @@ export default function EditInvoicePage() {
             <button
               type="button"
               onClick={handleAddItem}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] text-xs font-bold hover:bg-blue-100"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] text-xs font-bold hover:bg-blue-100"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Ajouter une ligne</span>
@@ -349,7 +353,7 @@ export default function EditInvoicePage() {
                       <span className="text-[10px] font-semibold text-neutral-400 uppercase">
                         Total HT
                       </span>
-                      <span className="text-xs font-bold text-[#2563EB] dark:text-[#60A5FA]">
+                      <span className="text-xs font-bold text-[#16A34A] dark:text-[#4ADE80]">
                         {formatMoney(lineTotal, currency)}
                       </span>
                     </div>
@@ -370,7 +374,7 @@ export default function EditInvoicePage() {
           </div>
 
           <div className="flex justify-between items-center text-neutral-600 dark:text-neutral-300">
-            <span>TVA (16%)</span>
+            <span>TVA ({items[0]?.vatRate ?? defaultVat}%)</span>
             <span className="font-semibold text-neutral-900 dark:text-white text-sm">
               +{formatMoney(totals.vatTotal, currency)}
             </span>
@@ -380,7 +384,7 @@ export default function EditInvoicePage() {
             <span className="font-bold text-[#0F172A] dark:text-white">
               Total TTC
             </span>
-            <span className="text-base font-extrabold text-[#2563EB] dark:text-[#60A5FA]">
+            <span className="text-base font-extrabold text-[#16A34A] dark:text-[#4ADE80]">
               {formatMoney(totals.total, currency)}
             </span>
           </div>

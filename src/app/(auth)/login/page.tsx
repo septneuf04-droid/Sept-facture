@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/lib/supabase/auth-context";
@@ -8,11 +8,8 @@ import {
   Mail,
   ArrowRight,
   AlertCircle,
-  Sparkles,
-  ArrowLeft,
   CheckCircle2,
 } from "lucide-react";
-import { toast } from "sonner";
 import { PasswordField } from "@/components/auth/PasswordField";
 
 export default function LoginPage() {
@@ -26,13 +23,26 @@ export default function LoginPage() {
   const [resetEmail, setResetEmail] = useState("");
   const [isResetting, setIsResetting] = useState(false);
   const [resetSent, setResetSent] = useState(false);
+  const [infoMessage, setInfoMessage] = useState<string | null>(null);
 
   const { signInWithPassword, resetPasswordForEmail } = useAuth();
   const router = useRouter();
 
+  // Précharger le dashboard en arrière-plan pour une transition instantanée après connexion
+  useEffect(() => {
+    router.prefetch("/dashboard");
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("verified") === "true") {
+      setInfoMessage("Votre email est confirmé. Vous pouvez maintenant vous connecter.");
+    } else if (params.get("error") === "invalid_or_expired_token") {
+      setErrorMessage("Le lien de confirmation est invalide ou a expiré.");
+    }
+  }, [router]);
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
+    setInfoMessage(null);
 
     if (!email.trim() || !password.trim()) {
       setErrorMessage("Veuillez renseigner votre email et mot de passe.");
@@ -51,17 +61,14 @@ export default function LoginPage() {
           );
           router.push("/verify-email");
         } else {
-          // Message générique anti-énumération conforme OWASP
           setErrorMessage("Email ou mot de passe incorrect.");
         }
-        toast.error("Échec de connexion");
+        setIsLoading(false);
       } else {
-        toast.success("Connexion réussie !");
-        router.push("/dashboard");
+        router.replace("/dashboard");
       }
     } catch {
       setErrorMessage("Une erreur inattendue est survenue.");
-    } finally {
       setIsLoading(false);
     }
   };
@@ -69,18 +76,17 @@ export default function LoginPage() {
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!resetEmail.trim()) {
-      toast.error("Veuillez renseigner votre email");
+      setErrorMessage("Veuillez renseigner votre adresse email.");
       return;
     }
 
+    setErrorMessage(null);
     setIsResetting(true);
     try {
       await resetPasswordForEmail(resetEmail.trim());
-      // Réponse identique que le compte existe ou non pour éviter l'énumération
       setResetSent(true);
-      toast.success("Demande prise en compte");
     } catch {
-      toast.error("Erreur de communication avec le serveur");
+      setErrorMessage("Erreur de communication avec le serveur.");
     } finally {
       setIsResetting(false);
     }
@@ -114,7 +120,7 @@ export default function LoginPage() {
                   setIsForgotView(false);
                   setResetSent(false);
                 }}
-                className="text-xs font-semibold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+                className="text-xs font-semibold text-[#16A34A] dark:text-[#4ADE80] hover:underline"
               >
                 Retour à la connexion
               </button>
@@ -150,7 +156,7 @@ export default function LoginPage() {
                 <button
                   type="submit"
                   disabled={isResetting}
-                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all shadow-sm disabled:opacity-50"
+                  className="flex-1 py-2.5 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all shadow-sm disabled:opacity-50"
                 >
                   {isResetting ? "Envoi..." : "Envoyer le lien"}
                 </button>
@@ -162,10 +168,6 @@ export default function LoginPage() {
         /* Vue Connexion Principale */
         <div className="space-y-5 animate-in fade-in duration-200">
           <div className="space-y-1.5 text-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] text-[11px] font-semibold mb-1">
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Espace Facturation Conforme</span>
-            </div>
             <h1 className="text-xl sm:text-2xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Connexion à Sept-facture
             </h1>
@@ -174,9 +176,16 @@ export default function LoginPage() {
             </p>
           </div>
 
+          {infoMessage && (
+            <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-900/60 text-xs text-emerald-800 dark:text-emerald-300 flex items-start gap-2.5" role="status">
+              <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#16A34A]" aria-hidden="true" />
+              <span className="flex-1">{infoMessage}</span>
+            </div>
+          )}
+
           {errorMessage && (
-            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2.5">
-              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" />
+            <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900/60 text-xs text-rose-700 dark:text-rose-300 flex items-start gap-2.5" role="alert">
+              <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-rose-500" aria-hidden="true" />
               <span className="flex-1">{errorMessage}</span>
             </div>
           )}
@@ -219,7 +228,7 @@ export default function LoginPage() {
                   setResetEmail(email);
                   setIsForgotView(true);
                 }}
-                className="text-xs text-[#2563EB] dark:text-[#60A5FA] hover:underline font-semibold"
+                className="text-xs text-[#16A34A] dark:text-[#4ADE80] hover:underline font-semibold"
               >
                 Mot de passe oublié ?
               </button>
@@ -228,7 +237,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold transition-all shadow-sm shadow-blue-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold transition-all shadow-sm shadow-emerald-500/20 active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isLoading ? (
                 <div className="flex items-center gap-2">
@@ -248,7 +257,7 @@ export default function LoginPage() {
             Pas encore de compte ?{" "}
             <Link
               href="/signup"
-              className="font-bold text-[#2563EB] dark:text-[#60A5FA] hover:underline"
+              className="font-bold text-[#16A34A] dark:text-[#4ADE80] hover:underline"
             >
               Créer un compte
             </Link>

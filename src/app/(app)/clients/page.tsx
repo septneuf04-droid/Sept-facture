@@ -22,7 +22,7 @@ import { useAppStore } from "@/lib/store";
 import { getClients, createClientData, updateClientData, deleteClientData } from "@/lib/data/clients";
 import { getInvoices } from "@/lib/data/invoices";
 import { formatDate } from "@/lib/utils";
-import { toast } from "sonner";
+import { toast } from "@/lib/toast";
 import { cn } from "@/lib/utils";
 import { Client } from "@/lib/types";
 import { clientSchema } from "@/lib/validators";
@@ -129,9 +129,13 @@ export default function ClientsPage() {
     setEditingClient(null);
   };
 
-  // Action : Supprimer un client (avec notification directe)
+  // Action : Supprimer un client (cohérent avec ON DELETE RESTRICT en SQL)
   const handleDeleteClient = (client: Client) => {
-    deleteClientData(client.id);
+    const deleted = deleteClientData(client.id);
+    if (!deleted) {
+      toast.error(`Impossible de supprimer ${client.name} : des factures lui sont associées.`);
+      return;
+    }
     toast.success(`Client ${client.name} supprimé`);
   };
 
@@ -140,7 +144,7 @@ export default function ClientsPage() {
   }
 
   return (
-    <div className="flex-1 p-3.5 sm:p-6 lg:p-8 space-y-3.5 sm:space-y-6 overflow-y-auto bg-white dark:bg-[#0F172A] transition-colors">
+    <div className="flex-1 p-4 sm:p-6 lg:p-8 space-y-4 sm:space-y-6 overflow-y-auto">
       {/* Fil d'Ariane & En-tête */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pb-3 sm:pb-4 border-b border-[#F1F5F9] dark:border-[#1E293B]">
         <div>
@@ -165,7 +169,7 @@ export default function ClientsPage() {
               placeholder="Rechercher nom, email, téléphone..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#2563EB] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
+              className="w-full bg-[#F8FAFC] dark:bg-[#1E293B] border border-[#E2E8F0] dark:border-[#334155] rounded-xl pl-10 pr-3.5 py-2.5 text-xs text-neutral-800 dark:text-neutral-200 placeholder:text-neutral-400 focus:outline-none focus:border-[#16A34A] dark:focus:border-[#3B82F6] focus:bg-white dark:focus:bg-[#1E293B] transition-all"
             />
           </div>
 
@@ -173,7 +177,7 @@ export default function ClientsPage() {
           <button
             type="button"
             onClick={() => setShowAddModal(true)}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all w-full sm:w-auto"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Ajouter un client</span>
@@ -249,7 +253,7 @@ export default function ClientsPage() {
                       className="px-2.5 py-1.5 rounded-xl border border-[#E2E8F0] dark:border-[#334155] hover:bg-neutral-50 dark:hover:bg-neutral-800 text-neutral-700 dark:text-neutral-300 text-xs font-semibold flex items-center gap-1 transition-colors"
                       title="Modifier les coordonnées du client"
                     >
-                      <Edit className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                      <Edit className="w-3.5 h-3.5 text-[#16A34A] dark:text-[#4ADE80]" />
                       <span>Modifier</span>
                     </button>
 
@@ -287,7 +291,7 @@ export default function ClientsPage() {
               {/* En-tête du volet */}
               <div className="px-5 py-4 border-b border-[#F1F5F9] dark:border-[#1E293B] flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] dark:text-[#60A5FA] flex items-center justify-center font-bold">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-[#16A34A] dark:text-[#4ADE80] flex items-center justify-center font-bold">
                     <Users className="w-4 h-4" />
                   </div>
                   <div>
@@ -399,7 +403,7 @@ export default function ClientsPage() {
                   </button>
                   <button
                     type="submit"
-                    className="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-bold shadow-sm shadow-blue-500/20 active:scale-95 transition-all"
+                    className="px-5 py-2.5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white text-xs font-bold shadow-sm shadow-emerald-500/20 active:scale-95 transition-all"
                   >
                     {editingClient ? "Enregistrer les modifications" : "Ajouter le client"}
                   </button>
