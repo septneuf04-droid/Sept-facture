@@ -136,19 +136,13 @@ export default function LandingPage() {
                 Émettez vos factures conformes, calculez la TVA automatiquement et suivez vos encaissements en un clin d&apos;œil.
               </p>
 
-              <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+              <div className="pt-1 sm:pt-2 flex justify-center lg:justify-start">
                 <Link
                   href="/signup"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3.5 rounded-xl bg-black hover:bg-neutral-800 text-white text-sm font-bold shadow-md shadow-black/15 active:scale-95 transition-all"
                 >
                   <span>Créer un compte gratuit</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-                <Link
-                  href="/login"
-                  className="sm:hidden w-full inline-flex items-center justify-center px-6 py-3 rounded-xl border border-neutral-200 bg-white text-neutral-900 text-sm font-semibold active:scale-95 transition-all"
-                >
-                  Se connecter
                 </Link>
               </div>
 
@@ -310,21 +304,11 @@ export default function LandingPage() {
                     Paiements
                   </a>
                 </li>
-                <li>
-                  <Link href="/login" className="hover:text-white font-medium transition-colors">
-                    Se connecter
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/signup" className="hover:text-white font-medium transition-colors">
-                    Créer un compte
-                  </Link>
-                </li>
               </ul>
             </div>
 
-            {/* Légal & Accès rapide */}
-            <div className="md:col-span-4 space-y-4">
+            {/* Légal */}
+            <div className="md:col-span-4 space-y-3.5">
               <h2 className="text-[11px] font-bold uppercase tracking-wider text-neutral-400">
                 Légal
               </h2>
@@ -340,16 +324,6 @@ export default function LandingPage() {
                   </Link>
                 </li>
               </ul>
-
-              <div className="pt-1">
-                <Link
-                  href="/signup"
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-neutral-200 text-[#030712] text-xs font-bold transition-all active:scale-95"
-                >
-                  <span>Démarrer gratuitement</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
           </div>
 
